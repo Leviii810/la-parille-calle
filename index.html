@@ -438,7 +438,6 @@
       color: var(--cream);
       font-family: inherit;
     }
-    .ooc-note { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
 
     footer {
       border-top: 1px solid rgba(217, 164, 65, 0.2);
@@ -778,12 +777,6 @@
     }
 
     const statusEl = document.getElementById("copyStatus");
-
-    document.getElementById("copySummary").addEventListener("click", async () => {
-      const data = buildBookingPayload();
-      await navigator.clipboard.writeText(data.summary);
-      statusEl.textContent = "Kimásolva vágólapra.";
-    });
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
