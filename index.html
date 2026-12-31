@@ -386,7 +386,9 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -410,7 +412,7 @@
       font-size: 1.1rem;
     }
     .form-grid { display: grid; gap: 12px; margin-top: 14px; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
@@ -421,6 +423,7 @@
       color: var(--cream);
       font-family: inherit;
     }
+    .ooc-note { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
 
     footer {
       border-top: 1px solid rgba(217, 164, 65, 0.2);
@@ -530,8 +533,8 @@
         </div>
         <div class="catering-banner">
           <div>
-            <h3>Időpontfoglalás &amp; ajánlatkérő összefoglaló</h3>
-            <p class="sec-sub">Válassz dátumot, idősávot és csomagot — vágólapra másolja a kész IC üzenetet.</p>
+            <h3>Időpontfoglalás &amp; ajánlatkérés</h3>
+            <p class="sec-sub">Válassz dátumot, idősávot és megkeresési módot — e-mailre megy a jelzés.</p>
           </div>
           <button class="btn" id="openBookingBanner" type="button">Időpontfoglalás</button>
         </div>
@@ -588,16 +591,16 @@
         </div>
         <button class="close-btn" id="closeBooking" type="button">✕</button>
       </div>
-      <p style="color: var(--muted); font-size: 0.9rem;">Csak vágólapra másol — a kész szöveget küldd el a <strong>+38-77-635-5411</strong> számon vagy az egyeztetett IC csatornán.</p>
-      <div class="form-grid">
+      <p style="color: var(--muted); font-size: 0.9rem;">Az űrlap e-mailre továbbítja a foglalást. A megadott megkeresési módon kapsz választ.</p>
+      <form class="form-grid" id="bookingForm">
         <div class="form-row">
           <div>
             <label for="eventTitle">Esemény / Megrendelő</label>
-            <input id="eventTitle" type="text" placeholder="Pl. Esti céges találkozó" />
+            <input id="eventTitle" name="eventTitle" type="text" placeholder="Pl. Esti céges találkozó" required />
           </div>
           <div>
             <label for="bookingType">Típus</label>
-            <select id="bookingType">
+            <select id="bookingType" name="bookingType">
               <option value="Céges kitelepülés">Céges kitelepülés</option>
               <option value="Privát rendezvény">Privát rendezvény</option>
               <option value="Előrendelés">Előrendelés</option>
@@ -606,12 +609,25 @@
         </div>
         <div class="form-row">
           <div>
+            <label for="contactMode">Megkeresés módja</label>
+            <select id="contactMode" name="contactMode">
+              <option value="Telefonszám">Telefonszám (IC)</option>
+              <option value="((Discord))">((Discord)) (OOC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="contactValue">Elérhetőség (szám vagy ((név)))</label>
+            <input id="contactValue" name="contactValue" type="text" placeholder="Pl. +38-77-... vagy ((pelda_dc))" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
             <label for="eventDate">Dátum</label>
-            <input id="eventDate" type="date" />
+            <input id="eventDate" name="eventDate" type="date" required />
           </div>
           <div>
             <label for="eventSlot">Idősáv</label>
-            <select id="eventSlot">
+            <select id="eventSlot" name="eventSlot">
               <option value="12:00–15:00 (Ebéd)">12:00–15:00 (Ebéd)</option>
               <option value="16:00–19:00 (Délután)">16:00–19:00 (Délután)</option>
               <option value="19:30–22:30 (Este)">19:30–22:30 (Este)</option>
@@ -621,7 +637,7 @@
         </div>
         <div>
           <label for="pkgSelect">Csomag</label>
-          <select id="pkgSelect">
+          <select id="pkgSelect" name="pkgSelect">
             <option value="Gyors Pult (1–2 óra)">Gyors Pult (1–2 óra)</option>
             <option value="Társasági Tálak (Csoportos)">Társasági Tálak (Csoportos)</option>
             <option value="Egyedi Esemény (VIP / Céges)">Egyedi Esemény (VIP / Céges)</option>
@@ -629,17 +645,24 @@
         </div>
         <div>
           <label for="notes">Helyszín &amp; megjegyzés</label>
-          <textarea id="notes" rows="3" placeholder="Helyszín, létszám, egyedi kérés, visszahívható szám..."></textarea>
+          <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, létszám, egyedi kérés..."></textarea>
+          <div class="ooc-note">Megjegyzés: az OOC elérhetőségek automatikusan ((dupla zárójelbe)) kerülnek a küldött szövegben.</div>
         </div>
         <div class="actions" style="justify-content: space-between; align-items: center;">
-          <button class="btn" id="copySummary" type="button">Foglalás másolása</button>
+          <div class="actions" style="justify-content: flex-start;">
+            <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
+            <button class="btn sm" id="copySummary" type="button">Csak másolás</button>
+          </div>
           <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
   <script>
+    // Cseréld le a saját Formspree végpontodra: https://formspree.io/f/XXXXXXXX
+    const FORMSPREE_ENDPOINT = "";
+
     const MENU = [
       { name: "Bocadillo de Calamares", cat: "tapas", tag: "Klasszikus", desc: "Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.", note: "Ajánlott: Társasági Tálak alapfogása" },
       { name: "Pinchos Morunos", cat: "grill", tag: "Grill", desc: "Fűszeres pácban érlelt, parázson sült sertésnyárs.", note: "Fűszeres / Gluténmentes opcióval" },
@@ -703,24 +726,88 @@
       document.getElementById("phoneCopied").textContent = "Másolva.";
     });
 
-    document.getElementById("copySummary").addEventListener("click", async () => {
+    function formatContact(mode, raw) {
+      const val = (raw || "").trim() || "-";
+      if (mode === "((Discord))") {
+        const cleaned = val.replace(/^\(\(|\)\)$/g, "").trim();
+        return `((${cleaned || "-"}))`;
+      }
+      return val;
+    }
+
+    function buildBookingPayload() {
       const title = document.getElementById("eventTitle").value.trim() || "-";
       const type = document.getElementById("bookingType").value;
+      const mode = document.getElementById("contactMode").value;
+      const rawContact = document.getElementById("contactValue").value.trim();
+      const contact = formatContact(mode, rawContact);
       const date = document.getElementById("eventDate").value || "-";
       const slot = document.getElementById("eventSlot").value;
       const pkg = document.getElementById("pkgSelect").value;
       const notes = document.getElementById("notes").value.trim() || "-";
-      const text = [
+
+      const summary = [
         "La Parille Calle — Időpontfoglalás",
         `Esemény: ${title}`,
         `Típus: ${type}`,
+        `Megkeresés módja: ${mode}`,
+        `Elérhetőség: ${contact}`,
         `Időpont: ${date} | ${slot}`,
         `Csomag: ${pkg}`,
         `Részletek: ${notes}`,
-        "IC Vonal: +38-77-635-5411"
+        "Székhely: See City, Temple Sunrise blvd. 28235"
       ].join("\n");
-      await navigator.clipboard.writeText(text);
-      document.getElementById("copyStatus").textContent = "Kimásolva vágólapra.";
+
+      return { title, type, mode, contact, date, slot, pkg, notes, summary };
+    }
+
+    const statusEl = document.getElementById("copyStatus");
+
+    document.getElementById("copySummary").addEventListener("click", async () => {
+      const data = buildBookingPayload();
+      await navigator.clipboard.writeText(data.summary);
+      statusEl.textContent = "Kimásolva vágólapra.";
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = buildBookingPayload();
+      const submitBtn = document.getElementById("submitBooking");
+
+      if (!FORMSPREE_ENDPOINT) {
+        await navigator.clipboard.writeText(data.summary);
+        statusEl.textContent = "Nincs beállítva e-mail végpont — vágólapra másolva.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "Küldés folyamatban...";
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `La Parille Calle foglalás: ${data.title}`,
+            esemeny: data.title,
+            tipus: data.type,
+            megkereses_modja: data.mode,
+            elerhetoseg: data.contact,
+            idopont: `${data.date} | ${data.slot}`,
+            csomag: data.pkg,
+            reszletek: data.notes,
+            osszegzes: data.summary
+          })
+        });
+        if (!res.ok) throw new Error("HTTP error");
+        statusEl.textContent = "Elküldve e-mailre! Válasz a megadott módon.";
+        e.target.reset();
+      } catch {
+        await navigator.clipboard.writeText(data.summary);
+        statusEl.textContent = "Küldési hiba — a szöveg vágólapra másolva.";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     const bar = document.getElementById("progressBar");
