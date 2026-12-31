@@ -18,6 +18,9 @@
       --muted: #cbb7a4;
       --border: rgba(217, 164, 65, 0.28);
       --border-strong: rgba(245, 210, 133, 0.65);
+      --live-open: #49d17d;
+      --live-catering: #f5d285;
+      --live-closed: #d96b43;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,14 +58,14 @@
       top: 0;
       z-index: 90;
       backdrop-filter: blur(12px);
-      background: rgba(24, 14, 8, 0.82);
+      background: rgba(24, 14, 8, 0.84);
       border-bottom: 1px solid rgba(217, 164, 65, 0.16);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       min-height: 62px;
     }
     .brand-mini {
@@ -78,8 +81,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
     }
+    .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a, .nav-links button {
       font-family: inherit;
       font-size: 0.86rem;
@@ -91,6 +98,7 @@
       padding: 7px 12px;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: 0.22s ease;
     }
     .nav-links a:hover, .nav-links a.active {
@@ -213,6 +221,24 @@
       font-size: 0.92rem;
     }
     .status-strip strong { color: var(--gold-bright); }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--live-catering);
+      box-shadow: 0 0 10px var(--live-catering);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .live-dot.open { background: var(--live-open); box-shadow: 0 0 10px var(--live-open); }
+    .live-dot.closed { background: var(--live-closed); box-shadow: 0 0 10px var(--live-closed); animation: none; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.65; }
+    }
 
     section { padding: 78px 0; scroll-margin-top: 78px; }
 
@@ -342,8 +368,14 @@
       white-space: nowrap;
     }
     .card p { color: var(--muted); font-size: 0.92rem; }
+    .card-meta {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      opacity: 0.9;
+    }
     .card-foot {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.78rem;
       color: var(--gold);
       opacity: 0.85;
@@ -362,7 +394,7 @@
     }
     @media (max-width: 760px) {
       .catering-banner { grid-template-columns: 1fr; }
-      .nav-inner { flex-direction: column; padding: 10px 0; }
+      .nav-inner { flex-wrap: wrap; padding: 8px 0; }
     }
 
     .reveal {
@@ -426,6 +458,24 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+    .slot-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      min-height: 1.2em;
+    }
+    .receipt-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 13, 8, 0.85);
+      font-size: 0.86rem;
+      color: var(--cream);
+      white-space: pre-line;
+      display: none;
+    }
+    .receipt-box.show { display: block; }
     .form-grid { display: grid; gap: 12px; margin-top: 14px; }
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 5px; }
@@ -496,7 +546,10 @@
       </div>
       <div class="status-strip">
         <span><strong>Aktuális helyszín:</strong> Kövesd a napi állomást</span>
-        <span><strong>Státusz:</strong> Frissen a grillről</span>
+        <span class="live-badge">
+          <span class="live-dot" id="liveDot"></span>
+          <strong>Státusz:</strong> <span id="liveStatusText">Ellenőrzés...</span>
+        </span>
         <span><strong>IC Vonal:</strong> +38-77-635-5411</span>
       </div>
     </div>
@@ -509,7 +562,7 @@
           <div class="sec-head">
             <div class="ornament">Carta del Día</div>
             <h2>Tapas &amp; Meleg Falatok</h2>
-            <p class="sec-sub">Kattints bármelyik fogásra a részletekért és a tál-ajánlóért</p>
+            <p class="sec-sub">Kattints bármelyik fogásra a részletekért és az előrendeléshez való csatoláshoz</p>
           </div>
 
           <div class="filters" id="filters">
@@ -535,20 +588,23 @@
           <div class="card">
             <div class="card-top"><h3>Gyors Pult</h3><span class="tag">1–2 óra</span></div>
             <p>Kompakt grill- és tapas-kínálat kisebb találkozókra, gyors kiszolgálással.</p>
+            <div class="card-meta">Ajánlott: ~8–15 fő • Nyársak &amp; szendvicsek</div>
           </div>
           <div class="card">
             <div class="card-top"><h3>Társasági Tálak</h3><span class="tag">Csoportos</span></div>
             <p>Előre bekészített Bocadillo, Croquetas és Pinchos válogatások.</p>
+            <div class="card-meta">Ajánlott: ~15–30 fő • Előrendelhető tálak</div>
           </div>
           <div class="card">
             <div class="card-top"><h3>Egyedi Esemény</h3><span class="tag">VIP / Céges</span></div>
             <p>Személyre szabott menüsor, kiemelt időablak és egyedi megállapodás.</p>
+            <div class="card-meta">Ajánlott: 30+ fő • Teljes kitelepülés</div>
           </div>
         </div>
         <div class="catering-banner">
           <div>
-            <h3>Időpontfoglalás &amp; ajánlatkérés</h3>
-            <p class="sec-sub">Válassz dátumot, idősávot és megkeresési módot — e-mailre megy a jelzés.</p>
+            <h3>Időpontfoglalás &amp; előrendelés</h3>
+            <p class="sec-sub">Válassz dátumot, idősávot és csomagot — e-mailre megy a jelzés.</p>
           </div>
           <button class="btn" id="openBookingBanner" type="button">Időpontfoglalás</button>
         </div>
@@ -593,6 +649,9 @@
       </div>
       <p id="dishDesc" style="color: var(--muted);"></p>
       <p id="dishNote" style="margin-top: 12px; color: var(--gold-bright); font-size: 0.9rem;"></p>
+      <div class="actions" style="justify-content: flex-start; margin-top: 18px;">
+        <button class="btn sm" id="attachDishBtn" type="button">Foglaláshoz csatolom</button>
+      </div>
     </div>
   </div>
 
@@ -648,6 +707,7 @@
             </select>
           </div>
         </div>
+        <div class="slot-hint" id="slotHint"></div>
         <div>
           <label for="pkgSelect">Csomag</label>
           <select id="pkgSelect" name="pkgSelect">
@@ -657,41 +717,76 @@
           </select>
         </div>
         <div>
-          <label for="notes">Helyszín &amp; megjegyzés</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, létszám, egyedi kérés..."></textarea>
+          <label for="notes">Helyszín, előrendelt fogások &amp; megjegyzés</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, létszám, csatolt fogások, egyedi kérés..."></textarea>
         </div>
         <div class="actions" style="justify-content: space-between; align-items: center;">
-          <div class="actions" style="justify-content: flex-start;">
-            <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
-          </div>
+          <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
           <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
         </div>
+        <div class="receipt-box" id="receiptBox"></div>
       </form>
     </div>
   </div>
 
   <script>
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwlbzrqr";
+    // Kézi felülbírálás: "auto" | "open" | "catering" | "closed"
+    const LIVE_STATUS_OVERRIDE = "auto";
+
+    function updateLiveStatus() {
+      const dot = document.getElementById("liveDot");
+      const text = document.getElementById("liveStatusText");
+      const now = new Date();
+      const day = now.getDay(); // 0 = vasárnap, 6 = szombat
+      const hour = now.getHours();
+      const isWeekend = day === 0 || day === 6;
+
+      let state = "closed";
+      let label = "Zárva (meló / pihenő)";
+
+      if (LIVE_STATUS_OVERRIDE === "open") {
+        state = "open";
+        label = "Nyitva • Frissen a grillről";
+      } else if (LIVE_STATUS_OVERRIDE === "catering") {
+        state = "catering";
+        label = "Kitelepülésre elérhető";
+      } else if (LIVE_STATUS_OVERRIDE === "closed") {
+        state = "closed";
+        label = "Zárva";
+      } else if (!isWeekend && hour >= 20 && hour < 22) {
+        state = "open";
+        label = "Nyitva • Hétköznapi sáv (20:00–22:00)";
+      } else if (isWeekend && hour >= 12 && hour < 22) {
+        state = "catering";
+        label = "Hétvégi sáv • Rugalmas kitelepülés";
+      }
+
+      dot.className = `live-dot ${state}`;
+      text.textContent = label;
+    }
+    updateLiveStatus();
 
     const MENU = [
-      { name: "Bocadillo de Calamares", cat: "tapas", tag: "Klasszikus", desc: "Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.", note: "Ajánlott: Társasági Tálak alapfogása" },
-      { name: "Pinchos Morunos", cat: "grill", tag: "Grill", desc: "Fűszeres pácban érlelt, parázson sült sertésnyárs.", note: "Fűszeres / Gluténmentes opcióval" },
-      { name: "Pincho de Pollo", cat: "grill", tag: "Grill", desc: "Szaftos, füstös fűszerezésű grillezett csirkenyárs.", note: "Ajánlott: Gyors Pult kedvenc" },
-      { name: "Patatas Bravas", cat: "tapas", tag: "Tapas", desc: "Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.", note: "Enyhén csípős • Vegetáriánus" },
-      { name: "Croquetas de Jamón", cat: "tapas", tag: "Tapas", desc: "Krémes belsejű, aranybarnára sült sonkás krokett.", note: "Ajánlott: Céges tálakhoz" },
-      { name: "Albóndigas", cat: "tapas", tag: "Meleg", desc: "Fűszeres spanyol húsgolyók sűrű, paradicsomos mártásban.", note: "Frissen tartva a pultban" },
-      { name: "Chorizo a la Parrilla", cat: "grill", tag: "Grill", desc: "Parázson pirított chorizo kolbász friss kenyérrel.", note: "Erős füstös aroma" },
-      { name: "Gambas al Ajillo", cat: "grill", tag: "Grill", desc: "Fokhagymás-chilis olajon futtatott garnéla.", note: "Tenger gyümölcsei" },
-      { name: "Pan con Tomate", cat: "tapas", tag: "Tapas", desc: "Pirított kenyér érett paradicsommal, olívaolajjal és sópehellyel.", note: "Vegetáriánus" },
-      { name: "Tortilla Española", cat: "tapas", tag: "Tapas", desc: "Hagyományos spanyol burgonyás-hagymás omlett szelet.", note: "Tojás • Vegetáriánus" },
-      { name: "Costillas BBQ Ibérico", cat: "grill", tag: "Grill", desc: "Omlós borda füstös-fűszeres mázzal.", note: "VIP / Egyedi Esemény kiemelt" },
-      { name: "Empanadas", cat: "tapas", tag: "Tapas", desc: "Töltött, ropogós tésztahajtogatás fűszeres raguval.", note: "Könnyen osztható" },
-      { name: "Churros con Chocolate", cat: "edes", tag: "Édes", desc: "Fahéjas-cukros churros sűrű, meleg csokoládémártással.", note: "Desszert lezárásnak" },
-      { name: "Agua Fresca / Citrus", cat: "edes", tag: "Ital", desc: "Jéghideg citrusos frissítő a forró grill mellé.", note: "Alkoholmentes" }
+      { name: "Bocadillo de Calamares", cat: "tapas", tag: "Klasszikus", badge: "Tálazható", desc: "Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.", note: "Ajánlott: Társasági Tálak alapfogása" },
+      { name: "Pinchos Morunos", cat: "grill", tag: "Grill", badge: "Fűszeres • Gluténmentes", desc: "Fűszeres pácban érlelt, parázson sült sertésnyárs.", note: "Fűszeres / Gluténmentes opcióval" },
+      { name: "Pincho de Pollo", cat: "grill", tag: "Grill", badge: "Gyors Pult kedvenc", desc: "Szaftos, füstös fűszerezésű grillezett csirkenyárs.", note: "Ajánlott: Gyors Pult kedvenc" },
+      { name: "Patatas Bravas", cat: "tapas", tag: "Tapas", badge: "Enyhén csípős • Vegi", desc: "Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.", note: "Enyhén csípős • Vegetáriánus" },
+      { name: "Croquetas de Jamón", cat: "tapas", tag: "Tapas", badge: "Tálazható", desc: "Krémes belsejű, aranybarnára sült sonkás krokett.", note: "Ajánlott: Céges tálakhoz" },
+      { name: "Albóndigas", cat: "tapas", tag: "Meleg", badge: "Meleg pult", desc: "Fűszeres spanyol húsgolyók sűrű, paradicsomos mártásban.", note: "Frissen tartva a pultban" },
+      { name: "Chorizo a la Parrilla", cat: "grill", tag: "Grill", badge: "Füstös", desc: "Parázson pirított chorizo kolbász friss kenyérrel.", note: "Erős füstös aroma" },
+      { name: "Gambas al Ajillo", cat: "grill", tag: "Grill", badge: "Tenger gyümölcsei", desc: "Fokhagymás-chilis olajon futtatott garnéla.", note: "Tenger gyümölcsei" },
+      { name: "Pan con Tomate", cat: "tapas", tag: "Tapas", badge: "Vegetáriánus", desc: "Pirított kenyér érett paradicsommal, olívaolajjal és sópehellyel.", note: "Vegetáriánus" },
+      { name: "Tortilla Española", cat: "tapas", tag: "Tapas", badge: "Tojás • Vegi", desc: "Hagyományos spanyol burgonyás-hagymás omlett szelet.", note: "Tojás • Vegetáriánus" },
+      { name: "Costillas BBQ Ibérico", cat: "grill", tag: "Grill", badge: "VIP kiemelt", desc: "Omlós borda füstös-fűszeres mázzal.", note: "VIP / Egyedi Esemény kiemelt" },
+      { name: "Empanadas", cat: "tapas", tag: "Tapas", badge: "Tálazható", desc: "Töltött, ropogós tésztahajtogatás fűszeres raguval.", note: "Könnyen osztható" },
+      { name: "Churros con Chocolate", cat: "edes", tag: "Édes", badge: "Desszert", desc: "Fahéjas-cukros churros sűrű, meleg csokoládémártással.", note: "Desszert lezárásnak" },
+      { name: "Agua Fresca / Citrus", cat: "edes", tag: "Ital", badge: "Alkoholmentes", desc: "Jéghideg citrusos frissítő a forró grill mellé.", note: "Alkoholmentes" }
     ];
 
     const menuGrid = document.getElementById("menuGrid");
     const dishModal = document.getElementById("dishModal");
+    let activeDish = null;
 
     function renderMenu(filter = "all") {
       menuGrid.innerHTML = "";
@@ -701,9 +796,11 @@
         card.innerHTML = `
           <div class="card-top"><h3>${item.name}</h3><span class="tag">${item.tag}</span></div>
           <p>${item.desc}</p>
+          <div class="card-meta">${item.badge}</div>
           <div class="card-foot">Részletek →</div>
         `;
         card.addEventListener("click", () => {
+          activeDish = item;
           document.getElementById("dishTag").textContent = item.tag;
           document.getElementById("dishTitle").textContent = item.name;
           document.getElementById("dishDesc").textContent = item.desc;
@@ -730,6 +827,47 @@
     document.getElementById("closeDish").addEventListener("click", () => dishModal.classList.remove("open"));
     document.getElementById("closeBooking").addEventListener("click", () => bookingModal.classList.remove("open"));
     [dishModal, bookingModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        dishModal.classList.remove("open");
+        bookingModal.classList.remove("open");
+      }
+    });
+
+    document.getElementById("attachDishBtn").addEventListener("click", () => {
+      if (!activeDish) return;
+      const notes = document.getElementById("notes");
+      const entry = `Előrendelt fogás: ${activeDish.name}`;
+      if (!notes.value.includes(entry)) {
+        notes.value = notes.value.trim() ? `${notes.value.trim()}\n${entry}` : entry;
+      }
+      dishModal.classList.remove("open");
+      bookingModal.classList.add("open");
+    });
+
+    const eventDateInput = document.getElementById("eventDate");
+    const eventSlotInput = document.getElementById("eventSlot");
+    const slotHint = document.getElementById("slotHint");
+
+    function updateSlotHint() {
+      const dateVal = eventDateInput.value;
+      const slotVal = eventSlotInput.value;
+      if (!dateVal) {
+        slotHint.textContent = "";
+        return;
+      }
+      const d = new Date(`${dateVal}T12:00:00`);
+      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+      if (!isWeekend && !slotVal.startsWith("20:00–22:00")) {
+        slotHint.textContent = "Figyelem: ez hétköznapra esik — a 20:00–22:00 sáv a biztos (külön egyeztetéssel még elküldhető).";
+      } else if (isWeekend) {
+        slotHint.textContent = "Hétvégi dátum: a megadott sávok rugalmasan egyeztethetők.";
+      } else {
+        slotHint.textContent = "Hétköznapi esti sáv (20:00–22:00).";
+      }
+    }
+    eventDateInput.addEventListener("change", updateSlotHint);
+    eventSlotInput.addEventListener("change", updateSlotHint);
 
     document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
       await navigator.clipboard.writeText("+38-77-635-5411");
@@ -754,8 +892,8 @@
       const rawContact = document.getElementById("contactValue").value.trim();
       const contact = normalizeContact(rawContact);
       const isOoc = contact.startsWith("((");
-      const date = document.getElementById("eventDate").value || "-";
-      const slot = document.getElementById("eventSlot").value;
+      const date = eventDateInput.value || "-";
+      const slot = eventSlotInput.value;
       const pkg = document.getElementById("pkgSelect").value;
       const notes = document.getElementById("notes").value.trim() || "-";
       const availabilityRule = "Hétköznap 20:00–22:00, hétvégén rugalmas";
@@ -777,6 +915,7 @@
     }
 
     const statusEl = document.getElementById("copyStatus");
+    const receiptBox = document.getElementById("receiptBox");
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -811,11 +950,14 @@
           })
         });
         if (!res.ok) throw new Error("HTTP error");
-        statusEl.textContent = "Elküldve e-mailre! Válasz a megadott módon.";
+        statusEl.textContent = "Elküldve e-mailre!";
+        receiptBox.textContent = `Elkészült foglalási összefoglaló:\n${data.summary}`;
+        receiptBox.classList.add("show");
         e.target.reset();
+        slotHint.textContent = "";
       } catch {
         await navigator.clipboard.writeText(data.summary);
-        statusEl.textContent = "Küldési hiba — a szöveg vágólapra másolva.";
+        statusEl.textContent = "Küldési hiba — vágólapra másolva.";
       } finally {
         submitBtn.disabled = false;
       }
