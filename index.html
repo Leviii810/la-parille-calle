@@ -606,7 +606,7 @@
         </div>
         <button class="close-btn" id="closeBooking" type="button">✕</button>
       </div>
-      <p style="color: var(--muted); font-size: 0.9rem;">Az űrlap e-mailre továbbítja a foglalást. A megadott megkeresési módon kapsz választ.</p>
+      <p style="color: var(--muted); font-size: 0.9rem;">Az űrlap e-mailre továbbítja a foglalást. A megadott elérhetőségen kapsz választ.</p>
       <div class="warn-box" role="note">
         <strong>Figyelem — Elérhetőség:</strong> Hétköznap csak <strong>20:00 és 22:00 között</strong> tudom vállalni a kitelepülést, hétvégén pedig a megadott időpontok közül bármelyiket.
       </div>
@@ -627,14 +627,11 @@
         </div>
         <div class="form-row">
           <div>
-            <label for="contactMode">Megkeresés módja</label>
-            <select id="contactMode" name="contactMode">
-              <option value="Telefonszám">Telefonszám (IC)</option>
-              <option value="((Discord))">((Discord)) (OOC)</option>
-            </select>
+            <label for="icName">IC név</label>
+            <input id="icName" name="icName" type="text" placeholder="Pl. Mateo Alvarez" required />
           </div>
           <div>
-            <label for="contactValue">Elérhetőség (szám vagy ((név)))</label>
+            <label for="contactValue">Telefonszám vagy ((DC név))</label>
             <input id="contactValue" name="contactValue" type="text" placeholder="Pl. +38-77-... vagy ((pelda_dc))" required />
           </div>
         </div>
@@ -742,11 +739,13 @@
       document.getElementById("phoneCopied").textContent = "Másolva.";
     });
 
-    function formatContact(mode, raw) {
-      const val = (raw || "").trim() || "-";
-      if (mode === "((Discord))") {
-        const cleaned = val.replace(/^\(\(|\)\)$/g, "").trim();
-        return `((${cleaned || "-"}))`;
+    function normalizeContact(raw) {
+      const val = (raw || "").trim();
+      if (!val) return "-";
+      if (val.startsWith("((") && val.endsWith("))")) return val;
+      if (val.includes("#") || /[a-zA-Z_]/.test(val.replace(/\+?\d[\d\s-]{4,}/g, ""))) {
+        const cleaned = val.replace(/^\(+|\)+$/g, "").trim();
+        return `((${cleaned}))`;
       }
       return val;
     }
@@ -754,9 +753,10 @@
     function buildBookingPayload() {
       const title = document.getElementById("eventTitle").value.trim() || "-";
       const type = document.getElementById("bookingType").value;
-      const mode = document.getElementById("contactMode").value;
+      const icName = document.getElementById("icName").value.trim() || "-";
       const rawContact = document.getElementById("contactValue").value.trim();
-      const contact = formatContact(mode, rawContact);
+      const contact = normalizeContact(rawContact);
+      const isOoc = contact.startsWith("((");
       const date = document.getElementById("eventDate").value || "-";
       const slot = document.getElementById("eventSlot").value;
       const pkg = document.getElementById("pkgSelect").value;
@@ -767,8 +767,8 @@
         "La Parille Calle — Időpontfoglalás",
         `Esemény: ${title}`,
         `Típus: ${type}`,
-        `Megkeresés módja: ${mode}`,
-        `Elérhetőség: ${contact}`,
+        `IC név: ${icName}`,
+        `Elérhetőség (${isOoc ? "OOC" : "IC"}): ${contact}`,
         `Időpont: ${date} | ${slot}`,
         `Elérhetőségi szabály: ${availabilityRule}`,
         `Csomag: ${pkg}`,
@@ -776,7 +776,7 @@
         "Székhely: See City, Temple Sunrise blvd. 28235"
       ].join("\n");
 
-      return { title, type, mode, contact, date, slot, pkg, notes, availabilityRule, summary };
+      return { title, type, icName, contact, isOoc, date, slot, pkg, notes, availabilityRule, summary };
     }
 
     const statusEl = document.getElementById("copyStatus");
@@ -809,7 +809,8 @@
             _subject: `La Parille Calle foglalás: ${data.title}`,
             esemeny: data.title,
             tipus: data.type,
-            megkereses_modja: data.mode,
+            ic_nev: data.icName,
+            elerhetoseg_tipus: data.isOoc ? "OOC ((Discord))" : "IC Telefonszám",
             elerhetoseg: data.contact,
             idopont: `${data.date} | ${data.slot}`,
             elerhetosegi_szabaly: data.availabilityRule,
