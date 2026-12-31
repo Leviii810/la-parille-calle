@@ -9,15 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #1c110a;
-      --bg-card: #29180e;
+      --bg-dark: #180e08;
+      --bg-elev: #24140c;
+      --bg-card: #2c190f;
       --terracotta: #b84a1b;
-      --terracotta-light: #d45b26;
+      --terracotta-glow: #df612a;
       --gold: #d9a441;
-      --gold-light: #f0c975;
+      --gold-bright: #f5d285;
       --cream: #f7efe5;
-      --muted: #cbb8a6;
-      --border: rgba(217, 164, 65, 0.26);
+      --muted: #cbb7a4;
+      --border: rgba(217, 164, 65, 0.28);
+      --border-strong: rgba(245, 210, 133, 0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,208 +27,470 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #361d10 0%, var(--bg-dark) 62%);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(184, 74, 27, 0.34), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(217, 164, 65, 0.09), transparent 45%),
+        var(--bg-dark);
       color: var(--cream);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    .progress-bar {
+    .progress-wrap {
       position: fixed;
-      top: 0; left: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--terracotta-light), var(--gold-light));
-      z-index: 100;
-      transition: width 0.08s linear;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 200;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold-bright));
+      box-shadow: 0 0 12px rgba(245, 210, 133, 0.6);
     }
 
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
-    header {
+    /* Sticky IC Nav */
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(12px);
+      background: rgba(24, 14, 8, 0.82);
+      border-bottom: 1px solid rgba(217, 164, 65, 0.16);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+    }
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .nav-links button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cream);
+      border-color: var(--border);
+      background: rgba(217, 164, 65, 0.08);
+    }
+    .nav-cta {
+      border-color: var(--border) !important;
+      color: var(--gold-bright) !important;
+      background: rgba(184, 74, 27, 0.18) !important;
+    }
+    .nav-cta:hover {
+      border-color: var(--gold-bright) !important;
+      background: linear-gradient(135deg, var(--terracotta), #6f260d) !important;
+      color: #fff !important;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 86px 0 60px;
       text-align: center;
-      padding: 84px 0 56px;
-      border-bottom: 1px solid var(--border);
+      position: relative;
     }
-
     .pill {
-      display: inline-block;
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      color: var(--gold-light);
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      background: rgba(184, 74, 27, 0.14);
+      color: var(--gold-bright);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-bottom: 18px;
-      background: rgba(184, 74, 27, 0.12);
+      margin-bottom: 20px;
     }
-
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+    }
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      letter-spacing: 0.08em;
-      color: var(--cream);
+      font-size: clamp(2.4rem, 6vw, 4.3rem);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff7ea 0%, var(--gold-bright) 62%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
     .subtitle {
       font-family: 'Cinzel', serif;
       color: var(--gold);
-      letter-spacing: 0.25em;
-      margin: 8px 0 18px;
-      font-size: 1rem;
+      letter-spacing: 0.3em;
+      font-size: 0.98rem;
+      margin: 12px 0 20px;
     }
-
-    .lead { max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
-
-    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .lead {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     .btn {
       position: relative;
       overflow: hidden;
-      text-decoration: none;
-      color: var(--cream);
-      background: rgba(41, 24, 14, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      padding: 12px 22px;
-      border-radius: 10px;
+      background: rgba(44, 25, 15, 0.92);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 600;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.28s ease, box-shadow 0.28s ease;
     }
-
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%);
+      background: linear-gradient(115deg, transparent 20%, rgba(245, 210, 133, 0.26) 50%, transparent 80%);
+      transition: transform 0.55s ease;
+    }
     .btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-light);
-      background: linear-gradient(135deg, var(--terracotta), #7c2d12);
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--terracotta), #6b240c);
       color: #fff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(217, 164, 65, 0.22);
     }
+    .btn:hover::before { transform: translateX(110%); }
 
     .status-strip {
-      margin: 28px auto 0;
-      padding: 14px 20px;
-      border-radius: 12px;
-      background: var(--bg-card);
+      margin: 34px auto 0;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(44, 25, 15, 0.92), rgba(58, 30, 16, 0.78));
       border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
+    }
+    .status-strip strong { color: var(--gold-bright); }
+
+    section { padding: 78px 0; }
+
+    /* Ornate Menu Frame */
+    .menu-frame {
+      position: relative;
+      padding: 44px clamp(18px, 4vw, 46px);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(44, 25, 15, 0.92), rgba(25, 14, 9, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(217, 164, 65, 0.1);
+    }
+    .menu-frame::before,
+    .menu-frame::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-color: var(--gold);
+      pointer-events: none;
+    }
+    .menu-frame::before {
+      top: 14px; left: 14px;
+      border-top: 2px solid; border-left: 2px solid;
+      border-top-left-radius: 8px;
+    }
+    .menu-frame::after {
+      bottom: 14px; right: 14px;
+      border-bottom: 2px solid; border-right: 2px solid;
+      border-bottom-right-radius: 8px;
     }
 
-    section { padding: 64px 0; border-bottom: 1px solid rgba(217, 164, 65, 0.12); }
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .ornament::before, .ornament::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament::after { transform: scaleX(-1); }
 
     h2 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-
-    .sec-sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
-
-    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .filter-btn {
-      background: var(--bg-card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-    .filter-btn.active, .filter-btn:hover {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      letter-spacing: 0.06em;
       color: var(--cream);
-      border-color: var(--gold);
-      background: rgba(184, 74, 27, 0.28);
+    }
+    .sec-sub { color: var(--muted); margin-top: 6px; }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(24, 14, 8, 0.75);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+    .filter-btn:hover { color: var(--cream); border-color: var(--gold); transform: translateY(-1px); }
+    .filter-btn.active {
+      color: #1b0f08;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
 
     .card {
       position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 20px;
+      border-radius: 15px;
+      background: linear-gradient(165deg, rgba(54, 30, 18, 0.72), rgba(29, 16, 10, 0.94));
+      border: 1px solid rgba(217, 164, 65, 0.22);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
     }
-
+    .card.clickable { cursor: pointer; }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
-
-    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.06rem;
+      color: var(--cream);
+    }
     .tag {
-      font-size: 11px;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 6px;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      color: var(--gold-light);
+      color: var(--gold-bright);
+      background: rgba(184, 74, 27, 0.16);
       white-space: nowrap;
     }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card-foot {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      opacity: 0.85;
+    }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
     .shot {
       aspect-ratio: 16 / 10;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px dashed var(--border);
-      background: linear-gradient(145deg, rgba(184, 74, 27, 0.22), rgba(28, 17, 10, 0.9));
-      display: grid;
-      place-items: center;
+      background: linear-gradient(145deg, rgba(184, 74, 27, 0.22), rgba(24, 14, 8, 0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 14px;
+      padding: 16px;
       color: var(--muted);
-      font-size: 0.9rem;
+      gap: 6px;
+    }
+    .shot code { color: var(--gold-bright); font-size: 0.82rem; }
+
+    /* Catering Banner */
+    .catering-banner {
+      display: grid;
+      grid-template-columns: 1.4fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(125deg, rgba(184, 74, 27, 0.22), rgba(36, 20, 12, 0.95));
+      margin-top: 22px;
+    }
+    @media (max-width: 760px) {
+      .catering-banner { grid-template-columns: 1fr; }
+      .nav-inner { flex-direction: column; padding: 10px 0; }
     }
 
-    .booking-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      gap: 12px;
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .booking-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 5, 3, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #170e08;
+      background: #160d08;
       color: var(--cream);
       font-family: inherit;
     }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    footer { text-align: center; padding: 34px 0 54px; color: var(--muted); font-size: 0.9rem; }
+    footer {
+      border-top: 1px solid rgba(217, 164, 65, 0.16);
+      padding: 36px 0 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-  <header>
+  <nav class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand-mini" href="#top">LA PARILLE CALLE</a>
+      <div class="nav-links">
+        <a href="#etlap">Étlap</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#csomagok">Kitelepülés</a>
+        <button class="nav-cta" id="openBookingNav" type="button">Ajánlatkérés</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <div class="wrap">
-      <div class="pill">Spanyol Street Food &amp; Grill</div>
+      <div class="pill"><span class="dot"></span>Spanyol Street Food &amp; Grill</div>
       <h1>LA PARILLE CALLE</h1>
       <div class="subtitle">TAPAS Y PARRILLA</div>
       <p class="lead">Forró faszén, ropogós tintahal, fűszeres nyársak és utcai spanyol hangulat négy keréken.</p>
       <div class="actions">
-        <a class="btn" href="#etlap">Étlap</a>
-        <a class="btn" href="#csomagok">Céges Kitelepülés</a>
-        <a class="btn" href="#foglalas">Foglalás &amp; Elérhetőség</a>
+        <a class="btn" href="#etlap">Étlap megtekintése</a>
+        <a class="btn" href="#galeria">Camper &amp; Galéria</a>
+        <button class="btn" id="openBookingHero" type="button">Céges Foglalás</button>
       </div>
       <div class="status-strip">
         <span><strong>Aktuális helyszín:</strong> Kövesd a napi állomást</span>
         <span><strong>Státusz:</strong> Frissen a grillről</span>
+        <span><strong>Domain:</strong> la-parille-calle.com</span>
       </div>
     </div>
   </header>
@@ -234,81 +498,48 @@
   <main>
     <section id="etlap" class="reveal">
       <div class="wrap">
-        <h2>Tapas &amp; Meleg Falatok</h2>
-        <p class="sec-sub">Minden fogás frissen készül a kocsi pultjában</p>
+        <div class="menu-frame">
+          <div class="sec-head">
+            <div class="ornament">Carta del Día</div>
+            <h2>Tapas &amp; Meleg Falatok</h2>
+            <p class="sec-sub">Kattints bármelyik fogásra a részletekért és a tál-ajánlóért</p>
+          </div>
 
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all">Mind (14)</button>
-          <button class="filter-btn" data-filter="grill">Grill</button>
-          <button class="filter-btn" data-filter="tapas">Tapas</button>
-          <button class="filter-btn" data-filter="edes">Édes &amp; Ital</button>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Mind (14)</button>
+            <button class="filter-btn" data-filter="grill">Grill</button>
+            <button class="filter-btn" data-filter="tapas">Tapas</button>
+            <button class="filter-btn" data-filter="edes">Édes &amp; Ital</button>
+          </div>
+
+          <div class="grid" id="menuGrid"></div>
         </div>
+      </div>
+    </section>
 
-        <div class="grid" id="menuGrid">
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Bocadillo de Calamares</h3><span class="tag">Klasszikus</span></div>
-            <p>Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.</p>
-          </article>
-          <article class="card" data-cat="grill">
-            <div class="card-top"><h3>Pinchos Morunos</h3><span class="tag">Grill</span></div>
-            <p>Fűszeres pácban érlelt, parázson sült sertésnyárs.</p>
-          </article>
-          <article class="card" data-cat="grill">
-            <div class="card-top"><h3>Pincho de Pollo</h3><span class="tag">Grill</span></div>
-            <p>Szaftos, füstös fűszerezésű grillezett csirkenyárs.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Patatas Bravas</h3><span class="tag">Tapas</span></div>
-            <p>Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Croquetas de Jamón</h3><span class="tag">Tapas</span></div>
-            <p>Krémes belsejű, aranybarnára sült sonkás krokett.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Albóndigas</h3><span class="tag">Meleg</span></div>
-            <p>Fűszeres spanyol húsgolyók sűrű, paradicsomos mártásban.</p>
-          </article>
-          <article class="card" data-cat="grill">
-            <div class="card-top"><h3>Chorizo a la Parrilla</h3><span class="tag">Grill</span></div>
-            <p>Parázson pirított chorizo kolbász friss kenyérrel.</p>
-          </article>
-          <article class="card" data-cat="grill">
-            <div class="card-top"><h3>Gambas al Ajillo</h3><span class="tag">Grill</span></div>
-            <p>Fokhagymás-chilis olajon futtatott garnéla.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Pan con Tomate</h3><span class="tag">Tapas</span></div>
-            <p>Pirított kenyér érett paradicsommal, olívaolajjal és sópehellyel.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Tortilla Española</h3><span class="tag">Tapas</span></div>
-            <p>Hagyományos spanyol burgonyás-hagymás omlett szelet.</p>
-          </article>
-          <article class="card" data-cat="grill">
-            <div class="card-top"><h3>Costillas BBQ Ibérico</h3><span class="tag">Grill</span></div>
-            <p>Omlós borda füstös-fűszeres mázzal.</p>
-          </article>
-          <article class="card" data-cat="tapas">
-            <div class="card-top"><h3>Empanadas</h3><span class="tag">Tapas</span></div>
-            <p>Töltött, ropogós tésztahajtogatás fűszeres raguval.</p>
-          </article>
-          <article class="card" data-cat="edes">
-            <div class="card-top"><h3>Churros con Chocolate</h3><span class="tag">Édes</span></div>
-            <p>Fahéjas-cukros churros sűrű, meleg csokoládémártással.</p>
-          </article>
-          <article class="card" data-cat="edes">
-            <div class="card-top"><h3>Agua Fresca / Citrus</h3><span class="tag">Ital</span></div>
-            <p>Jéghideg citrusos frissítő a forró grill mellé.</p>
-          </article>
+    <section id="galeria" class="reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="ornament">En la Calle</div>
+          <h2>Galéria &amp; Állomások</h2>
+          <p class="sec-sub">Helyezd el az <code>img/</code> mappában a szerkesztett képeket</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="shot"><strong>Camper Wrap</strong><code>img/camper-1.jpg</code></div>
+          <div class="shot"><strong>Parázs &amp; Pult</strong><code>img/grill-2.jpg</code></div>
+          <div class="shot"><strong>Esti Kitelepülés</strong><code>img/event-3.jpg</code></div>
+          <div class="shot"><strong>QR &amp; Márka</strong><code>img/qr-4.jpg</code></div>
         </div>
       </div>
     </section>
 
     <section id="csomagok" class="reveal">
       <div class="wrap">
-        <h2>Céges &amp; Frakciós Kitelepülés</h2>
-        <p class="sec-sub">Kizárólag cégek, szervezetek és meghívásos események részére</p>
+        <div class="sec-head">
+          <div class="ornament">Eventos &amp; B2B</div>
+          <h2>Céges &amp; Frakciós Kitelepülés</h2>
+          <p class="sec-sub">Kiemelt kiszolgálás rendezvényekre, szervezeteknek és meghívásos estékre</p>
+        </div>
         <div class="grid">
           <div class="card">
             <div class="card-top"><h3>Gyors Pult</h3><span class="tag">1–2 óra</span></div>
@@ -323,84 +554,151 @@
             <p>Személyre szabott menüsor, kiemelt időablak és egyedi megállapodás.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="galeria" class="reveal">
-      <div class="wrap">
-        <h2>Galéria &amp; Állomások</h2>
-        <p class="sec-sub">Tedd be az img/ mappába a szerkesztett képeket, és cseréld le a helyőrzőket</p>
-        <div class="gallery-grid">
-          <div class="shot">Camper — Oldalnézet<br /><code>img/camper-1.jpg</code></div>
-          <div class="shot">Pult &amp; Parázs<br /><code>img/grill-2.jpg</code></div>
-          <div class="shot">Esti Kitelepülés<br /><code>img/event-3.jpg</code></div>
-          <div class="shot">QR &amp; Márka<br /><code>img/qr-4.jpg</code></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="foglalas" class="reveal">
-      <div class="wrap">
-        <h2>Kitelepülési Ajánlatkérés</h2>
-        <p class="sec-sub">Töltsd ki, másold ki az összefoglalót, és küldd el a hivatalos IC csatornán</p>
-        <div class="booking-box">
-          <div class="booking-row">
-            <input id="orgName" type="text" placeholder="Cég / Frakció / Szervezet neve" />
-            <input id="eventDate" type="text" placeholder="Dátum &amp; időpont" />
-            <select id="pkgSelect">
-              <option value="Gyors Pult">Gyors Pult</option>
-              <option value="Társasági Tálak">Társasági Tálak</option>
-              <option value="Egyedi Esemény">Egyedi Esemény</option>
-            </select>
+        <div class="catering-banner">
+          <div>
+            <h3>Külön ajánlatkérő felület rendezvényekhez</h3>
+            <p class="sec-sub">Generálj egy tiszta, másolható IC összefoglalót a választott csomaggal.</p>
           </div>
-          <textarea id="notes" rows="3" placeholder="Helyszín, várható létszám, IC elérhetőség..."></textarea>
-          <div class="actions" style="justify-content: flex-start;">
-            <button class="btn" id="copySummary" type="button">Összefoglaló másolása</button>
-            <span id="copyStatus" class="sec-sub" style="margin: 0; align-self: center;"></span>
-          </div>
+          <button class="btn" id="openBookingBanner" type="button">Ajánlatkérő megnyitása</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">LA PARILLE CALLE • la-parille-calle.com</div>
+    <div class="wrap">LA PARILLE CALLE • Tapas y Parrilla • la-parille-calle.com</div>
   </footer>
 
+  <!-- Dish Detail Modal -->
+  <div class="modal-backdrop" id="dishModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <span class="tag" id="dishTag"></span>
+          <h3 id="dishTitle" style="margin-top: 8px; font-family: 'Cinzel', serif; font-size: 1.4rem;"></h3>
+        </div>
+        <button class="close-btn" id="closeDish" type="button">✕</button>
+      </div>
+      <p id="dishDesc" style="color: var(--muted);"></p>
+      <p id="dishNote" style="margin-top: 12px; color: var(--gold-bright); font-size: 0.9rem;"></p>
+    </div>
+  </div>
+
+  <!-- Catering Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <span class="tag">Kitelepülés</span>
+          <h3 style="margin-top: 8px; font-family: 'Cinzel', serif; font-size: 1.35rem;">Ajánlatkérő Összefoglaló</h3>
+        </div>
+        <button class="close-btn" id="closeBooking" type="button">✕</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.9rem;">Töltsd ki az adatokat, másold ki a szöveget, és küldd el a hivatalos IC csatornán.</p>
+      <div class="form-grid">
+        <div class="form-row">
+          <input id="orgName" type="text" placeholder="Cég / Frakció / Szervezet neve" />
+          <input id="eventDate" type="text" placeholder="Dátum &amp; időpont" />
+        </div>
+        <select id="pkgSelect">
+          <option value="Gyors Pult">Gyors Pult (1–2 óra)</option>
+          <option value="Társasági Tálak">Társasági Tálak (Csoportos)</option>
+          <option value="Egyedi Esemény">Egyedi Esemény (VIP / Céges)</option>
+        </select>
+        <textarea id="notes" rows="3" placeholder="Helyszín, létszám, egyedi kérés, IC elérhetőség..."></textarea>
+        <div class="actions" style="justify-content: space-between; align-items: center;">
+          <button class="btn" id="copySummary" type="button">Összefoglaló másolása</button>
+          <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const bar = document.getElementById('progressBar');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
-    });
+    const MENU = [
+      { name: "Bocadillo de Calamares", cat: "tapas", tag: "Klasszikus", desc: "Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.", note: "Ajánlott: Társasági Tálak alapfogása" },
+      { name: "Pinchos Morunos", cat: "grill", tag: "Grill", desc: "Fűszeres pácban érlelt, parázson sült sertésnyárs.", note: "Fűszeres / Gluténmentes opcióval" },
+      { name: "Pincho de Pollo", cat: "grill", tag: "Grill", desc: "Szaftos, füstös fűszerezésű grillezett csirkenyárs.", note: "Ajánlott: Gyors Pult kedvenc" },
+      { name: "Patatas Bravas", cat: "tapas", tag: "Tapas", desc: "Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.", note: "Enyhén csípős • Vegetáriánus" },
+      { name: "Croquetas de Jamón", cat: "tapas", tag: "Tapas", desc: "Krémes belsejű, aranybarnára sült sonkás krokett.", note: "Ajánlott: Céges tálakhoz" },
+      { name: "Albóndigas", cat: "tapas", tag: "Meleg", desc: "Fűszeres spanyol húsgolyók sűrű, paradicsomos mártásban.", note: "Frissen tartva a pultban" },
+      { name: "Chorizo a la Parrilla", cat: "grill", tag: "Grill", desc: "Parázson pirított chorizo kolbász friss kenyérrel.", note: "Erős füstös aroma" },
+      { name: "Gambas al Ajillo", cat: "grill", tag: "Grill", desc: "Fokhagymás-chilis olajon futtatott garnéla.", note: "Tenger gyümölcsei" },
+      { name: "Pan con Tomate", cat: "tapas", tag: "Tapas", desc: "Pirított kenyér érett paradicsommal, olívaolajjal és sópehellyel.", note: "Vegetáriánus" },
+      { name: "Tortilla Española", cat: "tapas", tag: "Tapas", desc: "Hagyományos spanyol burgonyás-hagymás omlett szelet.", note: "Tojás • Vegetáriánus" },
+      { name: "Costillas BBQ Ibérico", cat: "grill", tag: "Grill", desc: "Omlós borda füstös-fűszeres mázzal.", note: "VIP / Egyedi Esemény kiemelt" },
+      { name: "Empanadas", cat: "tapas", tag: "Tapas", desc: "Töltött, ropogós tésztahajtogatás fűszeres raguval.", note: "Könnyen osztható" },
+      { name: "Churros con Chocolate", cat: "edes", tag: "Édes", desc: "Fahéjas-cukros churros sűrű, meleg csokoládémártással.", note: "Desszert lezárásnak" },
+      { name: "Agua Fresca / Citrus", cat: "edes", tag: "Ital", desc: "Jéghideg citrusos frissítő a forró grill mellé.", note: "Alkoholmentes" }
+    ];
 
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+    const menuGrid = document.getElementById("menuGrid");
+    const dishModal = document.getElementById("dishModal");
 
-    const btns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#menuGrid .card');
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        cards.forEach((c) => {
-          c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    function renderMenu(filter = "all") {
+      menuGrid.innerHTML = "";
+      MENU.filter(item => filter === "all" || item.cat === filter).forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card clickable";
+        card.innerHTML = `
+          <div class="card-top"><h3>${item.name}</h3><span class="tag">${item.tag}</span></div>
+          <p>${item.desc}</p>
+          <div class="card-foot">Részletek →</div>
+        `;
+        card.addEventListener("click", () => {
+          document.getElementById("dishTag").textContent = item.tag;
+          document.getElementById("dishTitle").textContent = item.name;
+          document.getElementById("dishDesc").textContent = item.desc;
+          document.getElementById("dishNote").textContent = item.note;
+          dishModal.classList.add("open");
         });
+        menuGrid.appendChild(card);
+      });
+    }
+    renderMenu();
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.filter);
       });
     });
 
-    document.getElementById('copySummary').addEventListener('click', async () => {
-      const org = document.getElementById('orgName').value.trim() || '-';
-      const date = document.getElementById('eventDate').value.trim() || '-';
-      const pkg = document.getElementById('pkgSelect').value;
-      const notes = document.getElementById('notes').value.trim() || '-';
+    const bookingModal = document.getElementById("bookingModal");
+    ["openBookingNav", "openBookingHero", "openBookingBanner"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => bookingModal.classList.add("open"));
+    });
+    document.getElementById("closeDish").addEventListener("click", () => dishModal.classList.remove("open"));
+    document.getElementById("closeBooking").addEventListener("click", () => bookingModal.classList.remove("open"));
+    [dishModal, bookingModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+
+    document.getElementById("copySummary").addEventListener("click", async () => {
+      const org = document.getElementById("orgName").value.trim() || "-";
+      const date = document.getElementById("eventDate").value.trim() || "-";
+      const pkg = document.getElementById("pkgSelect").value;
+      const notes = document.getElementById("notes").value.trim() || "-";
       const text = `La Parille Calle — Kitelepülés\nSzervezet: ${org}\nIdőpont: ${date}\nCsomag: ${pkg}\nRészletek: ${notes}`;
       await navigator.clipboard.writeText(text);
-      document.getElementById('copyStatus').textContent = 'Kimásolva vágólapra.';
+      document.getElementById("copyStatus").textContent = "Kimásolva vágólapra.";
     });
+
+    const bar = document.getElementById("progressBar");
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+      const pos = window.scrollY + 160;
+      let current = "";
+      sections.forEach(s => { if (pos >= s.offsetTop) current = s.id; });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
