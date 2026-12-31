@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Parille Calle — Tapas y Parrilla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1c110a;
+      --bg-card: #29180e;
+      --terracotta: #b84a1b;
+      --terracotta-light: #d45b26;
+      --gold: #d9a441;
+      --gold-light: #f0c36d;
+      --cream: #f7efe5;
+      --muted: #cbb8a6;
+      --border: rgba(217, 164, 65, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #361d10 0%, var(--bg-dark) 65%);
+      color: var(--cream);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Fejléc */
+    header {
+      text-align: center;
+      padding: 64px 20px 44px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(184, 74, 27, 0.22) 0%, rgba(28, 17, 10, 0) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      background: rgba(217, 164, 65, 0.08);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 4px;
+      color: var(--terracotta-light);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #b88228 100%);
+      color: #1c110a;
+      box-shadow: 0 6px 20px rgba(217, 164, 65, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    /* Infó sáv */
+    .status-bar {
+      margin: 32px auto;
+      padding: 18px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .status-bar strong {
+      color: var(--gold-light);
+    }
+
+    /* Szekciók */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .item-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(184, 74, 27, 0.35);
+      color: #ffbe9e;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Kapcsolat doboz */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(184, 74, 27, 0.25), rgba(41, 24, 14, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .contact-pill {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact-pill span {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">Spanyol Street Food &amp; Grill</div>
+      <h1>LA PARILLE CALLE</h1>
+      <div class="subtitle">TAPAS Y PARRILLA</div>
+      <p class="lead">
+        Forró faszén, ropogós tintahal, fűszeres nyársak és igazi utcai spanyol hangulat négy keréken.
+      </p>
+      <div class="cta-group">
+        <a href="#etlap" class="btn btn-primary">Teljes Étlap</a>
+        <a href="#kapcsolat" class="btn btn-secondary">IG &amp; Elérhetőség</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="status-bar">
+      <div>📍 <strong>Aktuális helyszín:</strong> Kövesd az IG sztorikat a napi állomásért!</div>
+      <div>🔥 <strong>Státusz:</strong> Frissen a grillről</div>
+    </div>
+
+    <section id="etlap">
+      <h2 class="section-title">Tapas &amp; Meleg Falatok</h2>
+      <p class="section-desc">Minden fogás frissen készül a kocsi pultjában</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Bocadillo de Calamares</span>
+            <span class="item-tag">Klasszikus</span>
+          </div>
+          <p class="item-desc">Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Pinchos Morunos</span>
+            <span class="item-tag">Grill</span>
+          </div>
+          <p class="item-desc">Fűszeres pácban érlelt, parázson sült sertésnyárs.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Pincho de Pollo</span>
+            <span class="item-tag">Grill</span>
+          </div>
+          <p class="item-desc">Szaftos, füstös fűszerezésű grillezett csirkenyárs.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Patatas Bravas</span>
+            <span class="item-tag">Tapas</span>
+          </div>
+          <p class="item-desc">Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Croquetas de Jamón</span>
+            <span class="item-tag">Tapas</span>
+          </div>
+          <p class="item-desc">Krémes belsejű, aranybarnára sült érlelt sonkás krokett.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Albóndigas</span>
+            <span class="item-tag">Meleg</span>
+          </div>
+          <p class="item-desc">Fűszeres spanyol húsgolyók sűrű, gazdag paradicsommártásban.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Pimientos de Padrón</span>
+            <span class="item-tag">Grill</span>
+          </div>
+          <p class="item-desc">Hólyagosra sütött zöld paprika durva tengeri sóval megszórva.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Montaditos</span>
+            <span class="item-tag">Tapas</span>
+          </div>
+          <p class="item-desc">Válogatott, ropogós spanyol mini szendvicsek különféle feltétekkel.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Tortilla Española</span>
+            <span class="item-tag">Klasszikus</span>
+          </div>
+          <p class="item-desc">Vastag, szaftos spanyol burgonyás-tojásos lepény szeletelve.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Tabla de Ibéricos</span>
+            <span class="item-tag">Hidegtál</span>
+          </div>
+          <p class="item-desc">Érlelt ibériai sonka- és spanyol sajtválogatás olívabogyóval.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Gazpacho</span>
+            <span class="item-tag">Frissítő</span>
+          </div>
+          <p class="item-desc">Jéghideg, fűszeres andalúz paradicsomleves pohárban.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Édesség &amp; Italok</h2>
+      <p class="section-desc">Levezetésnek a grill mellé</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Churros con Chocolate</span>
+            <span class="item-tag">Desszert</span>
+          </div>
+          <p class="item-desc">Frissen sült, fahéjas cukorba forgatott churros sűrű forró csokival.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Tinto de Verano</span>
+            <span class="item-tag">Ital</span>
+          </div>
+          <p class="item-desc">Jeges, citrusos spanyol vörösboros-szódás frissítő.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="item-header">
+            <span class="item-name">Cortado</span>
+            <span class="item-tag">Kávé</span>
+          </div>
+          <p class="item-desc">Erős spanyol eszpresszó egy kevés meleg tejjel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kapcsolat">
+      <div class="contact-box">
+        <h2 class="section-title">Merre találsz meg minket?</h2>
+        <p class="section-desc" style="margin-bottom: 0;">
+          Rendezvényekre, találkozókra és esti gurulásokra is kitelepülünk!
+        </p>
+        <div class="contact-grid">
+          <div class="contact-pill">📸 Instagram: <span>@laparillecalle</span></div>
+          <div class="contact-pill">📞 IC Telefon: <span>+38-76-XXX-XXXX</span></div>
+          <div class="contact-pill">🌐 Web: <span>la-parille-calle.com</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 La Parille Calle — Tapas y Parrilla | la-parille-calle.com</p>
+  </footer>
+
+</body>
+</html>
