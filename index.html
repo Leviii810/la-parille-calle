@@ -370,6 +370,19 @@
       object-position: center;
       display: block;
     }
+    .card-thumb.drink-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .card-thumb.drink-thumb img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
     .card-desc {
       margin-top: 12px;
       color: var(--muted);
@@ -784,7 +797,7 @@
               <button class="filter-btn active" data-filter="all">Mind (16)</button>
               <button class="filter-btn" data-filter="grill">Grill</button>
               <button class="filter-btn" data-filter="tapas">Tapas</button>
-              <button class="filter-btn" data-filter="edes">Édes &amp; Ital</button>
+              <button class="filter-btn" data-filter="edes">Desszert &amp; Italok</button>
             </div>
             <input class="menu-search" id="menuSearch" type="search" placeholder="Keresés (pl. bravas, vegi)..." aria-label="Keresés az étlapon" />
           </div>
@@ -1296,7 +1309,8 @@
 
       const imgWrap = document.getElementById("dishImgWrap");
       const imgEl = document.getElementById("dishImg");
-      imgWrap.classList.remove("no-img");
+      imgWrap.classList.remove("no-img", "drink-img");
+      if (item.cat === "edes" && item.tag === "Ital") imgWrap.classList.add("drink-img");
       imgEl.alt = item.name;
       imgEl.onerror = () => imgWrap.classList.add("no-img");
       imgEl.src = item.img || "";
@@ -1329,7 +1343,7 @@
               <h3>${item.name}</h3>
               <span class="tag">${item.tag}</span>
             </div>
-            <div class="card-thumb">
+            <div class="card-thumb ${item.cat === "edes" && item.tag === "Ital" ? "drink-thumb" : ""}">
               <img src="${item.img || ""}" alt="${item.name}" loading="lazy" onerror="this.parentElement.style.display='none'" />
             </div>
             <p class="card-desc">${item.desc}</p>
