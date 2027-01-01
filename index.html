@@ -421,10 +421,27 @@
       align-items: flex-start;
       gap: 10px;
     }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .card h3 {
       font-family: 'Cinzel', serif;
       font-size: 1.06rem;
       color: var(--cream);
+    }
+    .inline-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.45);
+      padding: 2px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
     .tag {
       font-size: 0.7rem;
@@ -435,6 +452,22 @@
       border: 1px solid var(--border);
       color: var(--gold-bright);
       background: rgba(184, 74, 27, 0.16);
+      white-space: nowrap;
+    }
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .price-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #1b0f08;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border: 1px solid var(--gold-bright);
       white-space: nowrap;
     }
     .card p { color: var(--muted); font-size: 0.92rem; margin-top: 9px; }
@@ -627,6 +660,19 @@
       object-position: center;
       display: block;
     }
+    .dish-img-wrap.drink-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .dish-img-wrap.drink-img img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
     .dish-img-fallback {
       display: none;
       width: 100%;
@@ -789,6 +835,7 @@
           <div class="sec-head">
             <div class="ornament">Carta del Día</div>
             <h2>Tapas &amp; Meleg Falatok</h2>
+            <p class="sec-sub">Kattints bármelyik fogásra a fotóért, az összetevőkért és a rendeléshez adáshoz</p>
           </div>
 
           <div class="menu-toolbar">
@@ -805,7 +852,7 @@
 
           <div class="order-bar" id="orderBar">
             <div>
-              <strong>Kiválasztott tételek:</strong> <span id="orderCount">0 db</span>
+              <strong>Kiválasztott tételek:</strong> <span id="orderCount">0 db</span> • <strong>Becsült összeg:</strong> <span id="orderTotal">$0</span>
               <div class="order-chips" id="orderChipsMenu"></div>
             </div>
             <div class="actions" style="justify-content: flex-end;">
@@ -888,7 +935,10 @@
       <div class="modal-top">
         <div>
           <span class="tag" id="dishTag"></span>
-          <h3 id="dishTitle" style="margin-top: 8px; font-family: 'Cinzel', serif; font-size: 1.4rem;"></h3>
+          <div class="card-title-row" style="margin-top: 8px;">
+            <h3 id="dishTitle" style="font-family: 'Cinzel', serif; font-size: 1.4rem;"></h3>
+            <span class="inline-price" id="dishPrice"></span>
+          </div>
         </div>
         <button class="close-btn" id="closeDish" type="button">✕</button>
       </div>
@@ -1055,6 +1105,7 @@
     const MENU = [
       {
         name: "Bocadillo de Calamares",
+        price: 1150,
         cat: "tapas",
         tag: "Klasszikus",
         badge: "Tálazható",
@@ -1066,6 +1117,7 @@
       },
       {
         name: "Pinchos Morunos",
+        price: 1250,
         cat: "grill",
         tag: "Grill",
         badge: "Fűszeres • Gluténmentes",
@@ -1077,6 +1129,7 @@
       },
       {
         name: "Pincho de Pollo",
+        price: 1100,
         cat: "grill",
         tag: "Grill",
         badge: "Gyors Pult kedvenc",
@@ -1088,6 +1141,7 @@
       },
       {
         name: "Patatas Bravas",
+        price: 800,
         cat: "tapas",
         tag: "Tapas",
         badge: "Enyhén csípős • Vegi",
@@ -1099,6 +1153,7 @@
       },
       {
         name: "Croquetas de Jamón",
+        price: 950,
         cat: "tapas",
         tag: "Tapas",
         badge: "Tálazható",
@@ -1110,6 +1165,7 @@
       },
       {
         name: "Albóndigas",
+        price: 1200,
         cat: "tapas",
         tag: "Meleg",
         badge: "Meleg pult",
@@ -1121,6 +1177,7 @@
       },
       {
         name: "Chorizo a la Parrilla",
+        price: 1150,
         cat: "grill",
         tag: "Grill",
         badge: "Füstös",
@@ -1132,6 +1189,7 @@
       },
       {
         name: "Gambas al Ajillo",
+        price: 1450,
         cat: "grill",
         tag: "Grill",
         badge: "Tenger gyümölcsei",
@@ -1143,6 +1201,7 @@
       },
       {
         name: "Pan con Tomate",
+        price: 650,
         cat: "tapas",
         tag: "Tapas",
         badge: "Vegetáriánus",
@@ -1154,6 +1213,7 @@
       },
       {
         name: "Tortilla Española",
+        price: 900,
         cat: "tapas",
         tag: "Tapas",
         badge: "Tojás • Vegi",
@@ -1165,6 +1225,7 @@
       },
       {
         name: "Costillas BBQ Ibérico",
+        price: 1500,
         cat: "grill",
         tag: "Grill",
         badge: "VIP kiemelt",
@@ -1176,6 +1237,7 @@
       },
       {
         name: "Empanadas",
+        price: 950,
         cat: "tapas",
         tag: "Tapas",
         badge: "Tálazható",
@@ -1187,6 +1249,7 @@
       },
       {
         name: "Churros con Chocolate",
+        price: 850,
         cat: "edes",
         tag: "Édes",
         badge: "Desszert",
@@ -1198,6 +1261,7 @@
       },
       {
         name: "Agua Fresca / Citrus",
+        price: 500,
         cat: "edes",
         tag: "Ital",
         badge: "Alkoholmentes",
@@ -1209,6 +1273,7 @@
       },
       {
         name: "Horchata de Chufa",
+        price: 600,
         cat: "edes",
         tag: "Ital",
         badge: "Alkoholmentes • Vegi",
@@ -1220,6 +1285,7 @@
       },
       {
         name: "Sangría Sin Alcohol",
+        price: 650,
         cat: "edes",
         tag: "Ital",
         badge: "Alkoholmentes",
@@ -1251,18 +1317,30 @@
       try { localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(selectedOrder)); } catch {}
     }
 
+    const PRICE_MAP = new Map(MENU.map(m => [m.name, m.price]));
+
+    function getOrderTotal() {
+      return selectedOrder.reduce((sum, name) => sum + (PRICE_MAP.get(name) || 0), 0);
+    }
+
     function getOrderSummaryText() {
       if (!selectedOrder.length) return "-";
       const counts = new Map();
       selectedOrder.forEach(item => counts.set(item, (counts.get(item) || 0) + 1));
-      return [...counts.entries()].map(([name, qty]) => (qty > 1 ? `${name} ×${qty}` : name)).join(", ");
+      const list = [...counts.entries()].map(([name, qty]) => {
+        const unit = PRICE_MAP.get(name) || 0;
+        return qty > 1 ? `${name} ×${qty} ($${unit * qty})` : `${name} ($${unit})`;
+      }).join(", ");
+      return `${list} | Összesen: $${getOrderTotal()}`;
     }
 
     function renderOrderChips() {
       const countEl = document.getElementById("orderCount");
+      const totalEl = document.getElementById("orderTotal");
       const menuChips = document.getElementById("orderChipsMenu");
       const modalChips = document.getElementById("orderChipsModal");
       countEl.textContent = `${selectedOrder.length} db`;
+      if (totalEl) totalEl.textContent = `$${getOrderTotal()}`;
 
       const counts = new Map();
       selectedOrder.forEach(item => counts.set(item, (counts.get(item) || 0) + 1));
@@ -1300,6 +1378,7 @@
     function openDishModal(item) {
       activeDish = item;
       document.getElementById("dishTag").textContent = item.tag;
+      document.getElementById("dishPrice").textContent = `$${item.price}`;
       document.getElementById("dishTitle").textContent = item.name;
       document.getElementById("dishDesc").textContent = item.desc;
       document.getElementById("dishIngredients").textContent = item.ingredients || "-";
@@ -1339,7 +1418,10 @@
         card.innerHTML = `
           <div>
             <div class="card-top">
-              <h3>${item.name}</h3>
+              <div class="card-title-row">
+                <h3>${item.name}</h3>
+                <span class="inline-price">$${item.price}</span>
+              </div>
               <span class="tag">${item.tag}</span>
             </div>
             <div class="card-thumb ${item.cat === "edes" && item.tag === "Ital" ? "drink-thumb" : ""}">
