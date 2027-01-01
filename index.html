@@ -51,7 +51,7 @@
       box-shadow: 0 0 12px rgba(245, 210, 133, 0.6);
     }
 
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 22px; }
 
     nav.topbar {
       position: sticky;
@@ -339,8 +339,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -348,11 +348,53 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      border-radius: 15px;
-      background: linear-gradient(165deg, rgba(54, 30, 18, 0.72), rgba(29, 16, 10, 0.94));
-      border: 1px solid rgba(217, 164, 65, 0.22);
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(165deg, rgba(54, 30, 18, 0.78), rgba(29, 16, 10, 0.96));
+      border: 1px solid rgba(217, 164, 65, 0.24);
       transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 164, 65, 0.25);
+      background: linear-gradient(145deg, #21120a, #140b06);
+      margin-top: 14px;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .card-desc {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .card-allergens {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 164, 65, 0.2);
+      background: rgba(20, 11, 6, 0.65);
+      font-size: 0.82rem;
+      color: var(--cream);
+    }
+    .card-allergens strong {
+      color: var(--gold-bright);
+    }
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .card.clickable { cursor: pointer; }
     .card:hover {
@@ -557,6 +599,7 @@
     .dish-img-wrap {
       width: 100%;
       aspect-ratio: 16 / 10;
+      max-height: 280px;
       border-radius: 13px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -570,11 +613,6 @@
       object-fit: cover;
       object-position: center;
       display: block;
-    }
-    .dish-img-wrap.drink-img img {
-      object-fit: contain;
-      padding: 6px;
-      background: radial-gradient(circle at center, rgba(54, 30, 18, 0.55), rgba(16, 9, 5, 0.96));
     }
     .dish-img-fallback {
       display: none;
@@ -819,7 +857,7 @@
           </div>
         </div>
         <div>
-          <div class="footer-title">Elérhetőség</div>
+          <div class="footer-title">IC Elérhetőség</div>
           <p class="footer-line" id="icPhone">+38-77-635-5411</p>
           <div class="actions" style="justify-content: flex-start; margin-top: 8px;">
             <button class="btn sm" id="copyPhoneBtn" type="button">Szám másolása</button>
@@ -1164,7 +1202,7 @@
         badge: "Alkoholmentes • Vegi",
         img: "./img/horchata-de-chufa.jpg",
         desc: "Hagyományos valenciai, selymes és hűsítő tigrisdió-ital egy csipet fahéjjal és citromhéjjal — tökéletes ellenpont a fűszeres fogások után.",
-        ingredients: "Tigrisdió (földimandula, nem csonthéjas), szűrt víz, nádcukor, fahéjrúd, kezeletlen citromhéj, jégkocka.",
+        ingredients: "Tigrisdió (földimandula), szűrt víz, nádcukor, fahéjrúd, kezeletlen citromhéj, jégkocka.",
         allergens: "Allergénmentes (glutén-, laktóz- és dióféle-mentes) • Vegán.",
         note: "Hagyományos spanyol frissítő • Alkoholmentes"
       },
@@ -1174,8 +1212,8 @@
         tag: "Ital",
         badge: "Alkoholmentes",
         img: "./img/sangria-sin-alcohol.jpg",
-        desc: "Rubinvörös, fűszeres spanyol gyümölcsital alkoholmentes vörös szőlőalapból, friss narancs-, alma- és citromszeletekkel, fahéjjal.",
-        ingredients: "Vörös szőlőlé, hibiszkusztea, friss narancs, citrom, alma, fahéjrúd, szegfűszeg, szénsavas ásványvíz, jég.",
+        desc: "Rubinvörös, fűszeres spanyol gyümölcsbóla alkoholmentes vörös szőlőalapból, friss narancs-, alma- és citromszeletekkel, fahéjjal.",
+        ingredients: "Vörös szőlőlé, hibiszkuszfőzet, friss narancs, citrom, alma, fahéjrúd, szegfűszeg, szénsavas ásványvíz, jég.",
         allergens: "Allergénmentes • Alkoholmentes.",
         note: "Kitelepülések kedvence • Alkoholmentes"
       }
@@ -1258,8 +1296,7 @@
 
       const imgWrap = document.getElementById("dishImgWrap");
       const imgEl = document.getElementById("dishImg");
-      imgWrap.classList.remove("no-img", "drink-img");
-      if (item.cat === "edes" && item.tag === "Ital") imgWrap.classList.add("drink-img");
+      imgWrap.classList.remove("no-img");
       imgEl.alt = item.name;
       imgEl.onerror = () => imgWrap.classList.add("no-img");
       imgEl.src = item.img || "";
@@ -1287,13 +1324,31 @@
         const card = document.createElement("article");
         card.className = "card clickable";
         card.innerHTML = `
-          <div class="card-top">
-            <h3>${item.name}</h3>
-            <span class="tag">${item.tag}</span>
+          <div>
+            <div class="card-top">
+              <h3>${item.name}</h3>
+              <span class="tag">${item.tag}</span>
+            </div>
+            <div class="card-thumb">
+              <img src="${item.img || ""}" alt="${item.name}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+            </div>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-allergens"><strong>Allergének:</strong> ${item.allergens || "-"}</div>
           </div>
-          <div class="card-foot">Kattints a továbbiakért →</div>
+          <div class="card-actions">
+            <span class="card-foot">Részletek &amp; összetevők →</span>
+            <button class="btn sm quick-add-btn" type="button">+ Foglaláshoz</button>
+          </div>
         `;
         card.addEventListener("click", () => openDishModal(item));
+        const quickBtn = card.querySelector(".quick-add-btn");
+        quickBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectedOrder.push(item.name);
+          saveOrder();
+          renderOrderChips();
+          showToast(`${item.name} hozzáadva a rendeléshez`);
+        });
         menuGrid.appendChild(card);
       });
     }
