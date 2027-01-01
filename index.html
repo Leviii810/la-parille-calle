@@ -117,51 +117,39 @@
       color: #fff !important;
     }
 
-    header.hero {
-      padding: 86px 0 60px;
+    header.hero-compact {
+      padding: 24px 0 10px;
       text-align: center;
+    }
+    .hero-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: rgba(184, 74, 27, 0.14);
       color: var(--gold-bright);
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 20px;
     }
     .dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: var(--gold-bright);
       box-shadow: 0 0 10px var(--gold-bright);
     }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.4rem, 6vw, 4.3rem);
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      line-height: 1.08;
-      background: linear-gradient(180deg, #fff7ea 0%, var(--gold-bright) 62%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .subtitle {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      letter-spacing: 0.3em;
-      font-size: 0.98rem;
-      margin: 12px 0 20px;
-    }
-    .lead {
-      max-width: 640px;
-      margin: 0 auto 30px;
+    .lead-inline {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 0.92rem;
     }
     .actions {
       display: flex;
@@ -208,7 +196,7 @@
     .btn:hover::before { transform: translateX(110%); }
 
     .status-strip {
-      margin: 34px auto 0;
+      margin: 0 auto;
       padding: 15px 22px;
       border-radius: 14px;
       background: linear-gradient(90deg, rgba(44, 25, 15, 0.92), rgba(58, 30, 16, 0.78));
@@ -240,7 +228,8 @@
       50% { transform: scale(1.28); opacity: 0.65; }
     }
 
-    section { padding: 78px 0; scroll-margin-top: 78px; }
+    section { padding: 54px 0; scroll-margin-top: 78px; }
+    section#etlap { padding-top: 20px; }
 
     .menu-frame {
       position: relative;
@@ -796,7 +785,7 @@
 
   <nav class="topbar">
     <div class="wrap nav-inner">
-      <a class="brand-mini" href="#top">LA PARILLE CALLE</a>
+      <a class="brand-mini" href="#top">LA PARILLE CALLE <span style="font-weight: 500; font-size: 0.74rem; color: var(--gold); letter-spacing: 0.2em; margin-left: 6px;">• TAPAS Y PARRILLA</span></a>
       <div class="nav-links">
         <a href="#etlap">Étlap</a>
         <a href="#csomagok">Kitelepülés</a>
@@ -806,16 +795,11 @@
     </div>
   </nav>
 
-  <header class="hero" id="top">
+  <header class="hero-compact" id="top">
     <div class="wrap">
-      <div class="pill"><span class="dot"></span>Spanyol Street Food &amp; Grill</div>
-      <h1>LA PARILLE CALLE</h1>
-      <div class="subtitle">TAPAS Y PARRILLA</div>
-      <p class="lead">Forró faszén, ropogós tintahal, fűszeres nyársak és utcai spanyol hangulat négy keréken.</p>
-      <div class="actions">
-        <a class="btn" href="#etlap">Étlap megtekintése</a>
-        <a class="btn" href="#csomagok">Céges Kitelepülés</a>
-        <button class="btn" id="openBookingHero" type="button">Időpontfoglalás</button>
+      <div class="hero-top-line">
+        <span class="pill"><span class="dot"></span>Spanyol Street Food &amp; Grill</span>
+        <span class="lead-inline">Forró faszén, ropogós tintahal, fűszeres nyársak és utcai spanyol hangulat négy keréken.</span>
       </div>
       <div class="status-strip">
         <span><strong>Aktuális helyszín:</strong> Kövesd a napi állomást</span>
@@ -1481,8 +1465,9 @@
       document.getElementById("eventTitle").focus();
     }
 
-    ["openBookingNav", "openBookingHero", "openBookingBanner", "openBookingFromOrder"].forEach(id => {
-      document.getElementById(id).addEventListener("click", openBooking);
+    ["openBookingNav", "openBookingBanner", "openBookingFromOrder"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", openBooking);
     });
 
     function closeModals() {
