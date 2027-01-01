@@ -345,6 +345,9 @@
 
     .card {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 20px;
       border-radius: 15px;
       background: linear-gradient(165deg, rgba(54, 30, 18, 0.72), rgba(29, 16, 10, 0.94));
@@ -362,7 +365,6 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 9px;
     }
     .card h3 {
       font-family: 'Cinzel', serif;
@@ -380,7 +382,7 @@
       background: rgba(184, 74, 27, 0.16);
       white-space: nowrap;
     }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-top: 9px; }
     .card-meta {
       margin-top: 10px;
       font-size: 0.78rem;
@@ -388,10 +390,19 @@
       opacity: 0.9;
     }
     .card-foot {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--gold);
-      opacity: 0.85;
+      margin-top: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      opacity: 0.92;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .card.clickable:hover .card-foot {
+      color: #fff;
+      transform: translateX(3px);
     }
 
     .order-bar {
@@ -511,7 +522,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 600px;
+      max-width: 580px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 18px;
@@ -523,9 +534,9 @@
     .modal-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .close-btn {
       background: rgba(255, 255, 255, 0.06);
@@ -535,7 +546,69 @@
       border-radius: 10px;
       cursor: pointer;
       font-size: 1.1rem;
+      flex-shrink: 0;
     }
+    .close-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(184, 74, 27, 0.25);
+    }
+
+    /* Egységes képdoboz a fogás modálban */
+    .dish-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 280px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #21120a, #140b06);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .dish-img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .dish-img-wrap.no-img img { display: none; }
+    .dish-img-wrap.no-img .dish-img-fallback { display: flex; }
+
+    .dish-details-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 13, 8, 0.72);
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+    .dish-detail-row strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .dish-detail-row span {
+      color: var(--cream);
+    }
+    .dish-note-line {
+      margin-top: 12px;
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+    }
+
     .warn-box {
       margin-top: 12px;
       padding: 11px 14px;
@@ -661,7 +734,7 @@
           <div class="sec-head">
             <div class="ornament">Carta del Día</div>
             <h2>Tapas &amp; Meleg Falatok</h2>
-            <p class="sec-sub">Kattints bármelyik fogásra a részletekért és a rendeléshez adáshoz</p>
+            <p class="sec-sub">Kattints bármelyik fogásra a fotóért, az összetevőkért és a rendeléshez adáshoz</p>
           </div>
 
           <div class="menu-toolbar">
@@ -735,7 +808,7 @@
         </div>
         <div>
           <div class="footer-title">Székhely</div>
-          <p class="footer-line" id="hqAddress">Los Santos, Temple Sunrise blvd. 28235</p>
+          <p class="footer-line" id="hqAddress">See City, Temple Sunrise blvd. 28235</p>
           <p class="footer-line">Kitelepülés előzetes egyeztetéssel</p>
           <div class="actions" style="justify-content: flex-start; margin-top: 8px;">
             <button class="btn sm" id="copyAddressBtn" type="button">Cím másolása</button>
@@ -765,8 +838,25 @@
         </div>
         <button class="close-btn" id="closeDish" type="button">✕</button>
       </div>
-      <p id="dishDesc" style="color: var(--muted);"></p>
-      <p id="dishNote" style="margin-top: 12px; color: var(--gold-bright); font-size: 0.9rem;"></p>
+
+      <div class="dish-img-wrap" id="dishImgWrap">
+        <img id="dishImg" src="" alt="" loading="lazy" />
+        <div class="dish-img-fallback" id="dishImgFallback">A fogás fotója hamarosan elérhető.</div>
+      </div>
+
+      <p id="dishDesc" style="color: var(--cream); font-size: 0.96rem;"></p>
+
+      <div class="dish-details-box">
+        <div class="dish-detail-row">
+          <strong>Összetevők:</strong> <span id="dishIngredients"></span>
+        </div>
+        <div class="dish-detail-row">
+          <strong>Allergének:</strong> <span id="dishAllergens"></span>
+        </div>
+      </div>
+
+      <p id="dishNote" class="dish-note-line"></p>
+
       <div class="actions" style="justify-content: flex-start; margin-top: 18px;">
         <button class="btn sm" id="attachDishBtn" type="button">Foglaláshoz csatolom</button>
       </div>
@@ -866,6 +956,15 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    async function copyTextSafe(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        showToast("A böngésző tiltotta az automatikus másolást.");
+      }
+    }
+
     function updateLiveStatus() {
       const dot = document.getElementById("liveDot");
       const text = document.getElementById("liveStatusText");
@@ -900,20 +999,160 @@
     updateLiveStatus();
 
     const MENU = [
-      { name: "Bocadillo de Calamares", cat: "tapas", tag: "Klasszikus", badge: "Tálazható", desc: "Ropogósra sült tintahalkarikák friss bagettben, fokhagymás aiolival.", note: "Ajánlott: Társasági Tálak alapfogása" },
-      { name: "Pinchos Morunos", cat: "grill", tag: "Grill", badge: "Fűszeres • Gluténmentes", desc: "Fűszeres pácban érlelt, parázson sült sertésnyárs.", note: "Fűszeres / Gluténmentes opcióval" },
-      { name: "Pincho de Pollo", cat: "grill", tag: "Grill", badge: "Gyors Pult kedvenc", desc: "Szaftos, füstös fűszerezésű grillezett csirkenyárs.", note: "Ajánlott: Gyors Pult kedvenc" },
-      { name: "Patatas Bravas", cat: "tapas", tag: "Tapas", badge: "Enyhén csípős • Vegi", desc: "Kívül ropogós sült krumpli pikáns, füstös paprikás szósszal.", note: "Enyhén csípős • Vegetáriánus" },
-      { name: "Croquetas de Jamón", cat: "tapas", tag: "Tapas", badge: "Tálazható", desc: "Krémes belsejű, aranybarnára sült sonkás krokett.", note: "Ajánlott: Céges tálakhoz" },
-      { name: "Albóndigas", cat: "tapas", tag: "Meleg", badge: "Meleg pult", desc: "Fűszeres spanyol húsgolyók sűrű, paradicsomos mártásban.", note: "Frissen tartva a pultban" },
-      { name: "Chorizo a la Parrilla", cat: "grill", tag: "Grill", badge: "Füstös", desc: "Parázson pirított chorizo kolbász friss kenyérrel.", note: "Erős füstös aroma" },
-      { name: "Gambas al Ajillo", cat: "grill", tag: "Grill", badge: "Tenger gyümölcsei", desc: "Fokhagymás-chilis olajon futtatott garnéla.", note: "Tenger gyümölcsei" },
-      { name: "Pan con Tomate", cat: "tapas", tag: "Tapas", badge: "Vegetáriánus", desc: "Pirított kenyér érett paradicsommal, olívaolajjal és sópehellyel.", note: "Vegetáriánus" },
-      { name: "Tortilla Española", cat: "tapas", tag: "Tapas", badge: "Tojás • Vegi", desc: "Hagyományos spanyol burgonyás-hagymás omlett szelet.", note: "Tojás • Vegetáriánus" },
-      { name: "Costillas BBQ Ibérico", cat: "grill", tag: "Grill", badge: "VIP kiemelt", desc: "Omlós borda füstös-fűszeres mázzal.", note: "VIP / Egyedi Esemény kiemelt" },
-      { name: "Empanadas", cat: "tapas", tag: "Tapas", badge: "Tálazható", desc: "Töltött, ropogós tésztahajtogatás fűszeres raguval.", note: "Könnyen osztható" },
-      { name: "Churros con Chocolate", cat: "edes", tag: "Édes", badge: "Desszert", desc: "Fahéjas-cukros churros sűrű, meleg csokoládémártással.", note: "Desszert lezárásnak" },
-      { name: "Agua Fresca / Citrus", cat: "edes", tag: "Ital", badge: "Alkoholmentes", desc: "Jéghideg citrusos frissítő a forró grill mellé.", note: "Alkoholmentes" }
+      {
+        name: "Bocadillo de Calamares",
+        cat: "tapas",
+        tag: "Klasszikus",
+        badge: "Tálazható",
+        img: "./img/bocadillo-de-calamares.jpg",
+        desc: "Ropogósra sült, aranybarna tintahalkarikák frissen pirított spanyol bagettben, házi fokhagymás aiolival és egy csepp citrommal.",
+        ingredients: "Tintahalkarika, búzalisztes bunda, ropogós bagett, fokhagymás aioli (tojássárgája, olívaolaj, fokhagyma), citrom, só.",
+        allergens: "Glutén, puhatestűek (tintahal), tojás.",
+        note: "Ajánlott: Társasági Tálak alapfogása"
+      },
+      {
+        name: "Pinchos Morunos",
+        cat: "grill",
+        tag: "Grill",
+        badge: "Fűszeres • Gluténmentes",
+        img: "./img/pinchos-morunos.jpg",
+        desc: "Mór fűszerkeverékben (római kömény, füstölt paprika, oregánó, fokhagyma) pácolt, faszénparázson szaftosra sütött sertésnyárs.",
+        ingredients: "Sertéstarja/szűz, olívaolaj, füstölt édesnemes paprika, római kömény, fokhagyma, oregánó, kurkuma, fekete bors, só.",
+        allergens: "Allergénmentes (nyomokban mustárt tartalmazhat).",
+        note: "Fűszeres • Gluténmentes"
+      },
+      {
+        name: "Pincho de Pollo",
+        cat: "grill",
+        tag: "Grill",
+        badge: "Gyors Pult kedvenc",
+        img: "./img/pincho-de-pollo.jpg",
+        desc: "Citrusos-fokhagymás pácban érlelt, parázson grillezett szaftos csirkemell- és felsőcomb-nyárs füstös kéreggel.",
+        ingredients: "Csirkehús, olívaolaj, citromlé, fokhagyma, édes paprika, kakukkfű, rozmaring, tengeri só.",
+        allergens: "Allergénmentes.",
+        note: "Ajánlott: Gyors Pult kedvenc"
+      },
+      {
+        name: "Patatas Bravas",
+        cat: "tapas",
+        tag: "Tapas",
+        badge: "Enyhén csípős • Vegi",
+        img: "./img/patatas-bravas.jpg",
+        desc: "Kívül ropogós, belül puha sült burgonyakockák füstös, enyhén csípős spanyol bravas paradicsom-paprika szósszal meglocsolva.",
+        ingredients: "Burgonya, napraforgóolaj, paradicsompüré, sült kápia paprika, füstölt paprika, chili, fokhagyma, vöröshagyma, olívaolaj, só.",
+        allergens: "Allergénmentes • Vegetáriánus.",
+        note: "Enyhén csípős • Vegetáriánus"
+      },
+      {
+        name: "Croquetas de Jamón",
+        cat: "tapas",
+        tag: "Tapas",
+        badge: "Tálazható",
+        img: "./img/croquetas-de-jamon.jpg",
+        desc: "Selymes besamel alapú, érlelt Serrano sonkával gazdagított spanyol krokett kívül ropogós aranybarna bundában.",
+        ingredients: "Serrano sonka, teljes tej, vaj, búzaliszt, zsemlemorzsa, tojás, szerecsendió, fekete bors, só.",
+        allergens: "Glutén, tej (laktóz), tojás.",
+        note: "Ajánlott: Céges tálakhoz"
+      },
+      {
+        name: "Albóndigas",
+        cat: "tapas",
+        tag: "Meleg",
+        badge: "Meleg pult",
+        img: "./img/albondigas.jpg",
+        desc: "Fűszeres sertés- és marhahúsból gyúrt omlós spanyol húsgolyók sűrű, lassan főzött paradicsomos-fokhagymás mártásban, friss kenyérrel.",
+        ingredients: "Darált marha- és sertéshús, tojás, zsemlemorzsa, fokhagyma, petrezselyem, paradicsomszósz, vöröshagyma, olívaolaj, fűszerek.",
+        allergens: "Glutén, tojás.",
+        note: "Frissen tartva a pultban"
+      },
+      {
+        name: "Chorizo a la Parrilla",
+        cat: "grill",
+        tag: "Grill",
+        badge: "Füstös",
+        img: "./img/chorizo-a-la-parrilla.jpg",
+        desc: "Parázson roppanósra pirított autentikus spanyol füstölt-paprikás chorizo kolbász szeletelve, friss rusztikus kenyérrel.",
+        ingredients: "Sertéshús, sertésszalonna, spanyol füstölt paprika (Pimentón), fokhagyma, só, rusztikus búzakenyér.",
+        allergens: "Glutén (a mellé adott kenyér miatt).",
+        note: "Erős füstös aroma"
+      },
+      {
+        name: "Gambas al Ajillo",
+        cat: "grill",
+        tag: "Grill",
+        badge: "Tenger gyümölcsei",
+        img: "./img/gambas-al-ajillo.jpg",
+        desc: "Forró serpenyőben fokhagymás, chilis extra szűz olívaolajon gyorsan megfuttatott zamatos garnélarákok, pirított kenyérrel.",
+        ingredients: "Kirakott garnélarák, extra szűz olívaolaj, bőséges fokhagyma, szárított chilipehely, friss petrezselyem, citrom, kenyér.",
+        allergens: "Rákfélék, glutén (a pirított kenyér miatt).",
+        note: "Tenger gyümölcsei"
+      },
+      {
+        name: "Pan con Tomate",
+        cat: "tapas",
+        tag: "Tapas",
+        badge: "Vegetáriánus",
+        img: "./img/pan-con-tomate.jpg",
+        desc: "Grillen megpirított ropogós kenyérszeletek friss fokhagymával bedörzsölve, érett paradicsompéppel, olívaolajjal és tengeri sópehellyel.",
+        ingredients: "Rusztikus búzakenyér, érett paradicsom, fokhagyma, extra szűz olívaolaj, tengeri sópehely.",
+        allergens: "Glutén • Vegetáriánus.",
+        note: "Vegetáriánus"
+      },
+      {
+        name: "Tortilla Española",
+        cat: "tapas",
+        tag: "Tapas",
+        badge: "Tojás • Vegi",
+        img: "./img/tortilla-espanola.jpg",
+        desc: "Klasszikus, vastag spanyol burgonyás-hagymás omlett szelet — kívül enyhén pirult, belül szaftos és laktató.",
+        ingredients: "Burgonya, friss tojás, vöröshagyma, extra szűz olívaolaj, só.",
+        allergens: "Tojás • Vegetáriánus.",
+        note: "Tojás • Vegetáriánus"
+      },
+      {
+        name: "Costillas BBQ Ibérico",
+        cat: "grill",
+        tag: "Grill",
+        badge: "VIP kiemelt",
+        img: "./img/costillas-bbq-iberico.jpg",
+        desc: "Lassan omlósra sütött, majd faszénparázson karamellizált sertésoldalas füstös-paprikás, enyhén mézes spanyol BBQ mázzal.",
+        ingredients: "Sertésoldalas, paradicsom, füstölt paprika, méz, barna cukor, almaecet, fokhagyma, mustármag, fekete bors, só.",
+        allergens: "Mustár.",
+        note: "VIP / Egyedi Esemény kiemelt"
+      },
+      {
+        name: "Empanadas",
+        cat: "tapas",
+        tag: "Tapas",
+        badge: "Tálazható",
+        img: "./img/empanadas.jpg",
+        desc: "Aranybarnára sütött, ropogós tésztahajtogatások fűszeres darált húsos, hagymás-paprikás raguval töltve.",
+        ingredients: "Búzaliszt, vaj/zsiradék, tojás, darált hús, vöröshagyma, kaliforniai paprika, füstölt paprika, római kömény, olívabogyó, só.",
+        allergens: "Glutén, tojás, tej.",
+        note: "Könnyen osztható"
+      },
+      {
+        name: "Churros con Chocolate",
+        cat: "edes",
+        tag: "Édes",
+        badge: "Desszert",
+        img: "./img/churros-con-chocolate.jpg",
+        desc: "Frissen kisült, fahéjas kristálycukorba forgatott ropogós spanyol fánkrudak sűrű, meleg étcsokoládé-mártással.",
+        ingredients: "Búzaliszt, víz, vaj, csipet só, kristálycukor, őrölt fahéj, étcsokoládé (min. 70%), tejszín.",
+        allergens: "Glutén, tej (laktóz), nyomokban szóját és dióféléket tartalmazhat.",
+        note: "Desszert lezárásnak"
+      },
+      {
+        name: "Agua Fresca / Citrus",
+        cat: "edes",
+        tag: "Ital",
+        badge: "Alkoholmentes",
+        img: "./img/agua-fresca-citrus.jpg",
+        desc: "Jéghideg, frissen facsart narancs-, citrom- és lime-alapú spanyol citrusfrissítő mentalevéllel a forró grill mellé.",
+        ingredients: "Szűrt víz, friss narancslé, citromlé, limelé, nádcukorszirup, friss menta, jégkocka.",
+        allergens: "Allergénmentes • Alkoholmentes.",
+        note: "Alkoholmentes"
+      }
     ];
 
     const menuGrid = document.getElementById("menuGrid");
@@ -982,11 +1221,32 @@
     }
     renderOrderChips();
 
+    function openDishModal(item) {
+      activeDish = item;
+      document.getElementById("dishTag").textContent = item.tag;
+      document.getElementById("dishTitle").textContent = item.name;
+      document.getElementById("dishDesc").textContent = item.desc;
+      document.getElementById("dishIngredients").textContent = item.ingredients || "-";
+      document.getElementById("dishAllergens").textContent = item.allergens || "-";
+      document.getElementById("dishNote").textContent = item.note || "";
+
+      const imgWrap = document.getElementById("dishImgWrap");
+      const imgEl = document.getElementById("dishImg");
+      imgWrap.classList.remove("no-img");
+      imgEl.alt = item.name;
+      imgEl.onerror = () => imgWrap.classList.add("no-img");
+      imgEl.src = item.img || "";
+      if (!item.img) imgWrap.classList.add("no-img");
+
+      dishModal.classList.add("open");
+    }
+
     function renderMenu() {
       const q = searchQuery.trim().toLowerCase();
       const items = MENU.filter(item => {
         const catOk = currentFilter === "all" || item.cat === currentFilter;
-        const textOk = !q || `${item.name} ${item.desc} ${item.badge} ${item.tag}`.toLowerCase().includes(q);
+        const searchable = `${item.name} ${item.desc} ${item.ingredients || ""} ${item.allergens || ""} ${item.badge} ${item.tag}`.toLowerCase();
+        const textOk = !q || searchable.includes(q);
         return catOk && textOk;
       });
 
@@ -1000,19 +1260,13 @@
         const card = document.createElement("article");
         card.className = "card clickable";
         card.innerHTML = `
-          <div class="card-top"><h3>${item.name}</h3><span class="tag">${item.tag}</span></div>
-          <p>${item.desc}</p>
-          <div class="card-meta">${item.badge}</div>
-          <div class="card-foot">Részletek →</div>
+          <div class="card-top">
+            <h3>${item.name}</h3>
+            <span class="tag">${item.tag}</span>
+          </div>
+          <div class="card-foot">Kattints a továbbiakért →</div>
         `;
-        card.addEventListener("click", () => {
-          activeDish = item;
-          document.getElementById("dishTag").textContent = item.tag;
-          document.getElementById("dishTitle").textContent = item.name;
-          document.getElementById("dishDesc").textContent = item.desc;
-          document.getElementById("dishNote").textContent = item.note;
-          dishModal.classList.add("open");
-        });
+        card.addEventListener("click", () => openDishModal(item));
         menuGrid.appendChild(card);
       });
     }
@@ -1032,13 +1286,12 @@
       renderMenu();
     });
 
-    document.getElementById("copyOrderMenuBtn").addEventListener("click", async () => {
+    document.getElementById("copyOrderMenuBtn").addEventListener("click", () => {
       if (!selectedOrder.length) {
         showToast("Nincs mit másolni — adj hozzá fogást.");
         return;
       }
-      await navigator.clipboard.writeText(`La Parille Calle előrendelés: ${getOrderSummaryText()}`);
-      showToast("Rendelési lista másolva.");
+      copyTextSafe(`La Parille Calle előrendelés: ${getOrderSummaryText()}`, "Rendelési lista másolva.");
     });
 
     const bookingModal = document.getElementById("bookingModal");
@@ -1106,14 +1359,12 @@
     eventDateInput.addEventListener("change", updateSlotHint);
     eventSlotInput.addEventListener("change", updateSlotHint);
 
-    document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText("+38-77-635-5411");
-      showToast("IC telefonszám másolva.");
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      copyTextSafe("+38-77-635-5411", "IC telefonszám másolva.");
     });
 
-    document.getElementById("copyAddressBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText("See City, Temple Sunrise blvd. 28235");
-      showToast("Székhely címe másolva.");
+    document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      copyTextSafe("See City, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
     });
 
     function normalizeContact(raw) {
@@ -1167,7 +1418,7 @@
       const submitBtn = document.getElementById("submitBooking");
 
       if (!FORMSPREE_ENDPOINT) {
-        await navigator.clipboard.writeText(data.summary);
+        await copyTextSafe(data.summary, "Vágólapra másolva.");
         statusEl.textContent = "Nincs beállítva e-mail végpont — vágólapra másolva.";
         return;
       }
@@ -1205,7 +1456,7 @@
         eventDateInput.min = todayStr;
         slotHint.textContent = "";
       } catch {
-        await navigator.clipboard.writeText(data.summary);
+        await copyTextSafe(data.summary, "Küldési hiba — vágólapra másolva.");
         statusEl.textContent = "Küldési hiba — vágólapra másolva.";
       } finally {
         submitBtn.disabled = false;
