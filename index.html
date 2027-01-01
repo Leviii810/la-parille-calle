@@ -328,7 +328,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
       gap: 20px;
     }
 
@@ -542,6 +542,15 @@
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .wrap { padding: 0 14px; }
+      .menu-frame { padding: 26px 12px; }
+      .brand-mini { font-size: 0.78rem; letter-spacing: 0.08em; white-space: normal; }
+      .brand-mini span { display: none; }
+      .status-strip { padding: 12px 14px; font-size: 0.85rem; }
+      .card { padding: 16px; }
+    }
 
     .toast {
       position: fixed;
@@ -1675,10 +1684,24 @@
     window.addEventListener("scroll", updateNavState, { passive: true });
     updateNavState();
 
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    const revealEls = [...document.querySelectorAll(".reveal")];
+    const checkReveals = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("in");
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: 0.01 });
+      revealEls.forEach(el => obs.observe(el));
+    }
+    window.addEventListener("scroll", checkReveals, { passive: true });
+    window.addEventListener("resize", checkReveals, { passive: true });
+    checkReveals();
+    setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 600);
   </script>
 </body>
 </html>
