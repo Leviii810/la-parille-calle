@@ -739,7 +739,7 @@
 
           <div class="menu-toolbar">
             <div class="filters" id="filters">
-              <button class="filter-btn active" data-filter="all">Mind (14)</button>
+              <button class="filter-btn active" data-filter="all">Mind (16)</button>
               <button class="filter-btn" data-filter="grill">Grill</button>
               <button class="filter-btn" data-filter="tapas">Tapas</button>
               <button class="filter-btn" data-filter="edes">Édes &amp; Ital</button>
@@ -808,7 +808,7 @@
         </div>
         <div>
           <div class="footer-title">Székhely</div>
-          <p class="footer-line" id="hqAddress">See City, Temple Sunrise blvd. 28235</p>
+          <p class="footer-line" id="hqAddress">Los Santos, Temple Sunrise blvd. 28235</p>
           <p class="footer-line">Kitelepülés előzetes egyeztetéssel</p>
           <div class="actions" style="justify-content: flex-start; margin-top: 8px;">
             <button class="btn sm" id="copyAddressBtn" type="button">Cím másolása</button>
@@ -822,7 +822,7 @@
           </div>
         </div>
       </div>
-      <div class="footer-copy">LA PARILLE CALLE • Tapas y Parrilla • See City</div>
+      <div class="footer-copy">LA PARILLE CALLE • Tapas y Parrilla • Los Santos</div>
     </div>
   </footer>
 
@@ -1152,6 +1152,28 @@
         ingredients: "Szűrt víz, friss narancslé, citromlé, limelé, nádcukorszirup, friss menta, jégkocka.",
         allergens: "Allergénmentes • Alkoholmentes.",
         note: "Alkoholmentes"
+      },
+      {
+        name: "Horchata de Chufa",
+        cat: "edes",
+        tag: "Ital",
+        badge: "Alkoholmentes • Vegi",
+        img: "./img/horchata-de-chufa.jpg",
+        desc: "Hagyományos valenciai, selymes és hűsítő tigrisdió-ital egy csipet fahéjjal és citromhéjjal — tökéletes ellenpont a fűszeres fogások után.",
+        ingredients: "Tigrisdió (földimandula), szűrt víz, nádcukor, fahéjrúd, kezeletlen citromhéj, jégkocka.",
+        allergens: "Allergénmentes (glutén-, laktóz- és dióféle-mentes) • Vegán.",
+        note: "Hagyományos spanyol frissítő • Alkoholmentes"
+      },
+      {
+        name: "Sangría Sin Alcohol",
+        cat: "edes",
+        tag: "Ital",
+        badge: "Alkoholmentes",
+        img: "./img/sangria-sin-alcohol.jpg",
+        desc: "Rubinvörös, fűszeres spanyol gyümölcsbóla alkoholmentes vörös szőlőalapból, friss narancs-, alma- és citromszeletekkel, fahéjjal.",
+        ingredients: "Vörös szőlőlé, hibiszkuszfőzet, friss narancs, citrom, alma, fahéjrúd, szegfűszeg, szénsavas ásványvíz, jég.",
+        allergens: "Allergénmentes • Alkoholmentes.",
+        note: "Kitelepülések kedvence • Alkoholmentes"
       }
     ];
 
@@ -1364,7 +1386,7 @@
     });
 
     document.getElementById("copyAddressBtn").addEventListener("click", () => {
-      copyTextSafe("See City, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
+      copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
     });
 
     function normalizeContact(raw) {
@@ -1403,7 +1425,7 @@
         `Csomag: ${pkg}`,
         `Hozzáadott tételek: ${itemsText}`,
         `Részletek: ${notes}`,
-        "Székhely: See City, Temple Sunrise blvd. 28235"
+        "Székhely: Los Santos, Temple Sunrise blvd. 28235"
       ].join("\n");
 
       return { title, type, icName, contact, isOoc, date, slot, pkg, notes, availabilityRule, itemsText, summary };
