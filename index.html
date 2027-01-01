@@ -752,6 +752,7 @@
     }
 
     footer {
+      scroll-margin-top: 78px;
       border-top: 1px solid rgba(217, 164, 65, 0.2);
       padding: 46px 0 58px;
       background: rgba(16, 9, 5, 0.65);
@@ -1629,6 +1630,22 @@
     const toTopBtn = document.getElementById("toTopBtn");
     const sections = [...document.querySelectorAll("main section[id], footer[id]")];
     const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
+    let manualNavTarget = null;
+    let manualNavTimer = null;
+
+    function setActiveNav(id) {
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+    }
+
+    navLinks.forEach(a => {
+      a.addEventListener("click", () => {
+        const targetId = a.getAttribute("href").slice(1);
+        manualNavTarget = targetId;
+        setActiveNav(targetId);
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { manualNavTarget = null; }, 950);
+      });
+    });
 
     function updateNavState() {
       const doc = document.documentElement;
@@ -1636,17 +1653,22 @@
       bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
       toTopBtn.classList.toggle("show", window.scrollY > 420);
 
-      let current = "";
-      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 40;
-      if (atBottom && sections.length) {
+      if (manualNavTarget) {
+        setActiveNav(manualNavTarget);
+        return;
+      }
+
+      let current = sections.length ? sections[0].id : "";
+      const atVeryBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+      if (atVeryBottom && sections.length) {
         current = sections[sections.length - 1].id;
       } else {
-        const trigger = window.scrollY + 140;
+        const trigger = window.scrollY + 160;
         sections.forEach(s => {
           if (trigger >= s.offsetTop) current = s.id;
         });
       }
-      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+      setActiveNav(current);
     }
 
     toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
