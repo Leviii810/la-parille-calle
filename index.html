@@ -557,7 +557,6 @@
     .dish-img-wrap {
       width: 100%;
       aspect-ratio: 16 / 10;
-      max-height: 280px;
       border-radius: 13px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -571,6 +570,11 @@
       object-fit: cover;
       object-position: center;
       display: block;
+    }
+    .dish-img-wrap.drink-img img {
+      object-fit: contain;
+      padding: 6px;
+      background: radial-gradient(circle at center, rgba(54, 30, 18, 0.55), rgba(16, 9, 5, 0.96));
     }
     .dish-img-fallback {
       display: none;
@@ -1160,7 +1164,7 @@
         badge: "Alkoholmentes • Vegi",
         img: "./img/horchata-de-chufa.jpg",
         desc: "Hagyományos valenciai, selymes és hűsítő tigrisdió-ital egy csipet fahéjjal és citromhéjjal — tökéletes ellenpont a fűszeres fogások után.",
-        ingredients: "Tigrisdió (földimandula), szűrt víz, nádcukor, fahéjrúd, kezeletlen citromhéj, jégkocka.",
+        ingredients: "Tigrisdió (földimandula, nem csonthéjas), szűrt víz, nádcukor, fahéjrúd, kezeletlen citromhéj, jégkocka.",
         allergens: "Allergénmentes (glutén-, laktóz- és dióféle-mentes) • Vegán.",
         note: "Hagyományos spanyol frissítő • Alkoholmentes"
       },
@@ -1170,8 +1174,8 @@
         tag: "Ital",
         badge: "Alkoholmentes",
         img: "./img/sangria-sin-alcohol.jpg",
-        desc: "Rubinvörös, fűszeres spanyol gyümölcsbóla alkoholmentes vörös szőlőalapból, friss narancs-, alma- és citromszeletekkel, fahéjjal.",
-        ingredients: "Vörös szőlőlé, hibiszkuszfőzet, friss narancs, citrom, alma, fahéjrúd, szegfűszeg, szénsavas ásványvíz, jég.",
+        desc: "Rubinvörös, fűszeres spanyol gyümölcsital alkoholmentes vörös szőlőalapból, friss narancs-, alma- és citromszeletekkel, fahéjjal.",
+        ingredients: "Vörös szőlőlé, hibiszkusztea, friss narancs, citrom, alma, fahéjrúd, szegfűszeg, szénsavas ásványvíz, jég.",
         allergens: "Allergénmentes • Alkoholmentes.",
         note: "Kitelepülések kedvence • Alkoholmentes"
       }
@@ -1254,7 +1258,8 @@
 
       const imgWrap = document.getElementById("dishImgWrap");
       const imgEl = document.getElementById("dishImg");
-      imgWrap.classList.remove("no-img");
+      imgWrap.classList.remove("no-img", "drink-img");
+      if (item.cat === "edes" && item.tag === "Ital") imgWrap.classList.add("drink-img");
       imgEl.alt = item.name;
       imgEl.onerror = () => imgWrap.classList.add("no-img");
       imgEl.src = item.img || "";
