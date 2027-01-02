@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Parille Calle — Kitelepülés & Időpontfoglalás</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg-dark: #180e08;
+      --bg-card: #2c190f;
+      --terracotta: #b84a1b;
+      --gold: #d9a441;
+      --gold-bright: #f5d285;
+      --cream: #f7efe5;
+      --muted: #cbb7a4;
+      --border: rgba(217, 164, 65, 0.28);
+      --border-strong: rgba(245, 210, 133, 0.65);
+      --live-open: #49d17d;
+      --live-catering: #f5d285;
+      --live-closed: #d96b43;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(184, 74, 27, 0.34), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(217, 164, 65, 0.09), transparent 45%),
+        var(--bg-dark);
+      color: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .progress-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 200;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold-bright));
+      box-shadow: 0 0 12px rgba(245, 210, 133, 0.6);
+    }
+
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 22px; }
+
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(12px);
+      background: rgba(24, 14, 8, 0.84);
+      border-bottom: 1px solid rgba(217, 164, 65, 0.16);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 62px;
+    }
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a, .nav-links button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 12px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.22s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cream);
+      border-color: var(--border);
+      background: rgba(217, 164, 65, 0.14);
+    }
+    .nav-cta {
+      border-color: var(--border) !important;
+      color: var(--gold-bright) !important;
+      background: rgba(184, 74, 27, 0.18) !important;
+    }
+    .nav-cta:hover {
+      border-color: var(--gold-bright) !important;
+      background: linear-gradient(135deg, var(--terracotta), #6f260d) !important;
+      color: #fff !important;
+    }
+
+    header.hero-compact {
+      padding: 24px 0 10px;
+      text-align: center;
+    }
+    .hero-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(184, 74, 27, 0.14);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+    }
+    .lead-inline {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(44, 25, 15, 0.92);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.28s ease, box-shadow 0.28s ease;
+    }
+    .btn.sm { padding: 9px 15px; font-size: 0.85rem; }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%);
+      background: linear-gradient(115deg, transparent 20%, rgba(245, 210, 133, 0.26) 50%, transparent 80%);
+      transition: transform 0.55s ease;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--terracotta), #6b240c);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(217, 164, 65, 0.22);
+    }
+    .btn:hover::before { transform: translateX(110%); }
+
+    .status-strip {
+      margin: 0 auto;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(44, 25, 15, 0.92), rgba(58, 30, 16, 0.78));
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .status-strip strong { color: var(--gold-bright); }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--live-catering);
+      box-shadow: 0 0 10px var(--live-catering);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .live-dot.open { background: var(--live-open); box-shadow: 0 0 10px var(--live-open); }
+    .live-dot.closed { background: var(--live-closed); box-shadow: 0 0 10px var(--live-closed); animation: none; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.65; }
+    }
+
+    section { padding: 54px 0; scroll-margin-top: 78px; }
+    section#etlap { padding-top: 20px; }
+
+    .menu-frame {
+      position: relative;
+      padding: 44px clamp(18px, 4vw, 46px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 25, 15, 0.92), rgba(25, 14, 9, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(217, 164, 65, 0.1);
+    }
+    .menu-frame::before,
+    .menu-frame::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-color: var(--gold);
+      pointer-events: none;
+    }
+    .menu-frame::before {
+      top: 14px; left: 14px;
+      border-top: 2px solid; border-left: 2px solid;
+      border-top-left-radius: 8px;
+    }
+    .menu-frame::after {
+      bottom: 14px; right: 14px;
+      border-bottom: 2px solid; border-right: 2px solid;
+      border-bottom-right-radius: 8px;
+    }
+
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .ornament::before, .ornament::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament::after { transform: scaleX(-1); }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      letter-spacing: 0.06em;
+      color: var(--cream);
+    }
+    .sec-sub { color: var(--muted); margin-top: 6px; }
+
+    .menu-toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(24, 14, 8, 0.75);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+    .filter-btn:hover { color: var(--cream); border-color: var(--gold); transform: translateY(-1px); }
+    .filter-btn.active {
+      color: #1b0f08;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+    }
+    .menu-search {
+      width: min(260px, 100%);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(165deg, rgba(54, 30, 18, 0.78), rgba(29, 16, 10, 0.96));
+      border: 1px solid rgba(217, 164, 65, 0.24);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 164, 65, 0.25);
+      background: linear-gradient(145deg, #21120a, #140b06);
+      margin-top: 14px;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .card-thumb.drink-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .card-thumb.drink-thumb img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+    .card-desc {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .card-allergens {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 164, 65, 0.2);
+      background: rgba(20, 11, 6, 0.65);
+      font-size: 0.82rem;
+      color: var(--cream);
+    }
+    .card-allergens strong {
+      color: var(--gold-bright);
+    }
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card.clickable { cursor: pointer; }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.06rem;
+      color: var(--cream);
+    }
+    .inline-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.45);
+      padding: 2px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      background: rgba(184, 74, 27, 0.16);
+      white-space: nowrap;
+    }
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .price-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #1b0f08;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border: 1px solid var(--gold-bright);
+      white-space: nowrap;
+    }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-top: 9px; }
+    .card-meta {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      opacity: 0.9;
+    }
+    .card-foot {
+      margin-top: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      opacity: 0.92;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .card.clickable:hover .card-foot {
+      color: #fff;
+      transform: translateX(3px);
+    }
+
+    .order-bar {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(24, 14, 8, 0.82);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .order-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(184, 74, 27, 0.2);
+      color: var(--cream);
+      font-size: 0.82rem;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .catering-banner {
+      display: grid;
+      grid-template-columns: 1.4fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(125deg, rgba(184, 74, 27, 0.22), rgba(36, 20, 12, 0.95));
+      margin-top: 22px;
+    }
+    @media (max-width: 760px) {
+      .catering-banner { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; padding: 8px 0; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .wrap { padding: 0 14px; }
+      .menu-frame { padding: 26px 12px; }
+      .brand-mini { font-size: 0.78rem; letter-spacing: 0.08em; white-space: normal; }
+      .brand-mini span { display: none; }
+      .status-strip { padding: 12px 14px; font-size: 0.85rem; }
+      .card { padding: 16px; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 400;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(34, 19, 11, 0.96);
+      color: var(--gold-bright);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(44, 25, 15, 0.92);
+      color: var(--gold-bright);
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-2px); border-color: var(--gold-bright); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 5, 3, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .close-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(184, 74, 27, 0.25);
+    }
+
+    /* Egységes képdoboz a fogás modálban */
+    .dish-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 280px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #21120a, #140b06);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .dish-img-wrap.drink-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .dish-img-wrap.drink-img img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+    .dish-img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .dish-img-wrap.no-img img { display: none; }
+    .dish-img-wrap.no-img .dish-img-fallback { display: flex; }
+
+    .dish-details-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 13, 8, 0.72);
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+    .dish-detail-row strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .dish-detail-row span {
+      color: var(--cream);
+    }
+    .dish-note-line {
+      margin-top: 12px;
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+    }
+
+    .warn-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(245, 210, 133, 0.55);
+      background: linear-gradient(90deg, rgba(184, 74, 27, 0.28), rgba(44, 25, 15, 0.92));
+      color: var(--cream);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .warn-box strong {
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .slot-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      min-height: 1.2em;
+    }
+    .receipt-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 13, 8, 0.85);
+      font-size: 0.86rem;
+      color: var(--cream);
+      white-space: pre-line;
+      display: none;
+    }
+    .receipt-box.show { display: block; }
+    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #160d08;
+      color: var(--cream);
+      font-family: inherit;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(245, 210, 133, 0.16);
+    }
+
+    footer {
+      scroll-margin-top: 78px;
+      border-top: 1px solid rgba(217, 164, 65, 0.2);
+      padding: 46px 0 58px;
+      background: rgba(16, 9, 5, 0.65);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .footer-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .footer-line { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+    .footer-copy {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(217, 164, 65, 0.12);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  
+    .booking-panel {
+      margin-top: 34px;
+      padding: 34px clamp(18px, 4vw, 40px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 25, 15, 0.94), rgba(25, 14, 9, 0.97));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .booking-panel-head {
+      margin-bottom: 14px;
+    }
+    .booking-panel-head h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      color: var(--cream);
+      margin-top: 8px;
+    }
+    .pkg-card.selected {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 1px var(--gold-bright), 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+    .pkg-pick-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <nav class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand-mini" href="index.html">LA PARILLE CALLE <span style="font-weight: 500; font-size: 0.74rem; color: var(--gold); letter-spacing: 0.2em; margin-left: 6px;">• TAPAS Y PARRILLA</span></a>
+      <div class="nav-links">
+        <a href="index.html">Étlap</a>
+        <a class="active" href="kitelepules.html">Kitelepülés</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+        <a class="nav-cta" href="#foglalas">Időpontfoglalás</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-compact" id="top">
+    <div class="wrap">
+      <div class="hero-top-line">
+        <span class="pill"><span class="dot"></span>Eventos &amp; Kitelepülés</span>
+        <span class="lead-inline">Kiemelt street food kiszolgálás rendezvényekre, cégeknek és privát estékre.</span>
+      </div>
+      <div class="status-strip">
+        <span><strong>Kitelepülés:</strong> Los Santos &amp; környéke előzetes egyeztetéssel</span>
+        <span class="live-badge">
+          <span class="live-dot" id="liveDot"></span>
+          <strong>Státusz:</strong> <span id="liveStatusText">Ellenőrzés...</span>
+        </span>
+        <span><strong>Elérhetőség:</strong> +38-77-635-5411 | ((Leviii810))</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="csomagok" class="reveal" style="padding-top: 24px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="ornament">Eventos &amp; B2B</div>
+          <h2>Céges Kitelepülés</h2>
+          <p class="sec-sub">Válaszd ki a rendezvényedhez illő csomagot, majd töltsd ki alatta az időpontfoglalást</p>
+        </div>
+
+        <div class="grid">
+          <div class="card pkg-card" data-pkg="Gyors Pult (1–2 óra)">
+            <div>
+              <div class="card-top"><h3>Gyors Pult</h3><span class="tag">1–2 óra</span></div>
+              <p>Kompakt grill- és tapas-kínálat kisebb találkozókra, gyors kiszolgálással.</p>
+              <div class="card-meta">Ajánlott: ~8–15 fő • Nyársak &amp; szendvicsek</div>
+            </div>
+            <div class="pkg-pick-row">
+              <button class="btn sm pick-pkg-btn" type="button">Csomag kiválasztása</button>
+            </div>
+          </div>
+
+          <div class="card pkg-card" data-pkg="Társasági Tálak (Csoportos)">
+            <div>
+              <div class="card-top"><h3>Társasági Tálak</h3><span class="tag">Csoportos</span></div>
+              <p>Előre bekészített Bocadillo, Croquetas és Pinchos válogatások.</p>
+              <div class="card-meta">Ajánlott: ~15–30 fő • Előrendelhető tálak</div>
+            </div>
+            <div class="pkg-pick-row">
+              <button class="btn sm pick-pkg-btn" type="button">Csomag kiválasztása</button>
+            </div>
+          </div>
+
+          <div class="card pkg-card" data-pkg="Egyedi Esemény (VIP / Céges)">
+            <div>
+              <div class="card-top"><h3>Egyedi Esemény</h3><span class="tag">VIP / Céges</span></div>
+              <p>Személyre szabott menüsor, kiemelt időablak és egyedi megállapodás.</p>
+              <div class="card-meta">Ajánlott: 30+ fő • Teljes kitelepülés</div>
+            </div>
+            <div class="pkg-pick-row">
+              <button class="btn sm pick-pkg-btn" type="button">Csomag kiválasztása</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-panel" id="foglalas">
+          <div class="booking-panel-head">
+            <span class="tag">Időpontfoglalás</span>
+            <h3>Kitelepülés &amp; Foglalás</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">Az űrlap e-mailre továbbítja a foglalást. A megadott elérhetőségen kapsz választ.</p>
+          </div>
+
+          <div class="warn-box" role="note">
+            <strong>Figyelem — Elérhetőség:</strong> Hétköznap csak <strong>20:00 és 22:00 között</strong> tudom vállalni a kitelepülést, hétvégén pedig a megadott időpontok közül bármelyiket.
+          </div>
+
+          <form class="form-grid" id="bookingForm">
+            <div class="form-row">
+              <div>
+                <label for="eventTitle">Esemény megnevezése</label>
+                <input id="eventTitle" name="eventTitle" type="text" placeholder="Pl. Esti céges találkozó" required />
+              </div>
+              <div>
+                <label for="bookingType">Típus</label>
+                <select id="bookingType" name="bookingType">
+                  <option value="Céges kitelepülés">Céges kitelepülés</option>
+                  <option value="Privát rendezvény">Privát rendezvény</option>
+                  <option value="Előrendelés">Előrendelés</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="icName">IC név</label>
+                <input id="icName" name="icName" type="text" placeholder="Pl. Teszt Elek" required />
+              </div>
+              <div>
+                <label for="contactValue">Telefonszám vagy ((DC név))</label>
+                <input id="contactValue" name="contactValue" type="text" placeholder="Pl. +38-77-... vagy ((pelda_dc))" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="eventDate">Dátum</label>
+                <input id="eventDate" name="eventDate" type="date" required />
+              </div>
+              <div>
+                <label for="eventSlot">Idősáv</label>
+                <select id="eventSlot" name="eventSlot">
+                  <option value="12:00–15:00 (Ebéd)">12:00–15:00 (Ebéd)</option>
+                  <option value="15:00–19:00 (Délután)">15:00–19:00 (Délután)</option>
+                  <option value="20:00–22:00 (Késő este)">20:00–22:00 (Késő este)</option>
+                </select>
+              </div>
+            </div>
+            <div class="slot-hint" id="slotHint"></div>
+            <div>
+              <label for="pkgSelect">Csomag</label>
+              <select id="pkgSelect" name="pkgSelect">
+                <option value="Gyors Pult (1–2 óra)">Gyors Pult (1–2 óra)</option>
+                <option value="Társasági Tálak (Csoportos)">Társasági Tálak (Csoportos)</option>
+                <option value="Egyedi Esemény (VIP / Céges)">Egyedi Esemény (VIP / Céges)</option>
+              </select>
+            </div>
+            <div>
+              <label for="notes">Helyszín, kívánt fogások &amp; megjegyzés</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Helyszín, várható létszám, kívánt fogások vagy egyedi kérés..."></textarea>
+            </div>
+            <div class="actions" style="justify-content: space-between; align-items: center;">
+              <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
+              <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
+            </div>
+            <div class="receipt-box" id="receiptBox"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kapcsolat">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">LA PARILLE CALLE</div>
+          <p class="footer-line">Spanyol street food és parázson sült tapas négy keréken.</p>
+          <p class="footer-line">la-parille-calle.com</p>
+        </div>
+        <div>
+          <div class="footer-title">Székhely</div>
+          <p class="footer-line" id="hqAddress">Los Santos, Temple Sunrise blvd. 28235</p>
+          <p class="footer-line">Kitelepülés előzetes egyeztetéssel</p>
+          <div class="actions" style="justify-content: flex-start; margin-top: 8px;">
+            <button class="btn sm" id="copyAddressBtn" type="button">Cím másolása</button>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">IC Elérhetőség</div>
+          <p class="footer-line" id="icPhone">+38-77-635-5411</p>
+          <div class="actions" style="justify-content: flex-start; margin-top: 8px;">
+            <button class="btn sm" id="copyPhoneBtn" type="button">Szám másolása</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copy">LA PARILLE CALLE • Tapas y Parrilla • Los Santos</div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Vissza a tetejére" aria-label="Vissza a tetejére">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwlbzrqr";
+    const LIVE_STATUS_OVERRIDE = "auto";
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function copyTextSafe(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        showToast("A böngésző tiltotta az automatikus másolást.");
+      }
+    }
+
+    function updateLiveStatus() {
+      const dot = document.getElementById("liveDot");
+      const text = document.getElementById("liveStatusText");
+      if (!dot || !text) return;
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours();
+      const isWeekend = day === 0 || day === 6;
+
+      let state = "closed";
+      let label = "Zárva";
+
+      if (LIVE_STATUS_OVERRIDE === "open") {
+        state = "open";
+        label = "Nyitva • Frissen a grillről";
+      } else if (LIVE_STATUS_OVERRIDE === "catering") {
+        state = "catering";
+        label = "Kitelepülésre elérhető";
+      } else if (LIVE_STATUS_OVERRIDE === "closed") {
+        state = "closed";
+        label = "Zárva";
+      } else if (!isWeekend && hour >= 20 && hour < 22) {
+        state = "open";
+        label = "Nyitva • Hétköznapi sáv (20:00–22:00)";
+      } else if (isWeekend && hour >= 12 && hour < 22) {
+        state = "catering";
+        label = "Hétvégi sáv • Rugalmas kitelepülés";
+      }
+
+      dot.className = `live-dot ${state}`;
+      text.textContent = label;
+    }
+    updateLiveStatus();
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      copyTextSafe("+38-77-635-5411", "IC telefonszám másolva.");
+    });
+
+    document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
+    });
+
+    const bar = document.getElementById("progressBar");
+    const toTopBtn = document.getElementById("toTopBtn");
+    function updateScrollChrome() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+      toTopBtn.classList.toggle("show", window.scrollY > 420);
+    }
+    toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", updateScrollChrome, { passive: true });
+    updateScrollChrome();
+
+    const revealEls = [...document.querySelectorAll(".reveal")];
+    const checkReveals = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("in");
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: 0.01 });
+      revealEls.forEach(el => obs.observe(el));
+    }
+    window.addEventListener("scroll", checkReveals, { passive: true });
+    window.addEventListener("resize", checkReveals, { passive: true });
+    checkReveals();
+    setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 600);
+
+    const pkgSelect = document.getElementById("pkgSelect");
+    const pkgCards = [...document.querySelectorAll(".pkg-card")];
+
+    function syncSelectedPkgCard() {
+      pkgCards.forEach(c => c.classList.toggle("selected", c.dataset.pkg === pkgSelect.value));
+    }
+    syncSelectedPkgCard();
+    pkgSelect.addEventListener("change", syncSelectedPkgCard);
+
+    pkgCards.forEach(card => {
+      const btn = card.querySelector(".pick-pkg-btn");
+      btn.addEventListener("click", () => {
+        pkgSelect.value = card.dataset.pkg;
+        syncSelectedPkgCard();
+        document.getElementById("foglalas").scrollIntoView({ behavior: "smooth" });
+        showToast(`Kiválasztott csomag: ${card.dataset.pkg}`);
+      });
+    });
+
+    const eventDateInput = document.getElementById("eventDate");
+    const eventSlotInput = document.getElementById("eventSlot");
+    const slotHint = document.getElementById("slotHint");
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    eventDateInput.min = todayStr;
+
+    function updateSlotHint() {
+      const dateVal = eventDateInput.value;
+      const slotVal = eventSlotInput.value;
+      if (!dateVal) {
+        slotHint.textContent = "";
+        return;
+      }
+      const d = new Date(`${dateVal}T12:00:00`);
+      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+      if (!isWeekend && !slotVal.startsWith("20:00–22:00")) {
+        slotHint.textContent = "Figyelem: ez hétköznapra esik — a 20:00–22:00 sáv a biztos (külön egyeztetéssel még elküldhető).";
+      } else if (isWeekend) {
+        slotHint.textContent = "Hétvégi dátum: a megadott sávok rugalmasan egyeztethetők.";
+      } else {
+        slotHint.textContent = "Hétköznapi esti sáv (20:00–22:00).";
+      }
+    }
+    eventDateInput.addEventListener("change", updateSlotHint);
+    eventSlotInput.addEventListener("change", updateSlotHint);
+
+    function normalizeContact(raw) {
+      const val = (raw || "").trim();
+      if (!val) return "-";
+      if (val.startsWith("((") && val.endsWith("))")) return val;
+      if (val.includes("#") || /[a-zA-Z_]/.test(val.replace(/\+?\d[\d\s-]{4,}/g, ""))) {
+        const cleaned = val.replace(/^\(+|\)+$/g, "").trim();
+        return `((${cleaned}))`;
+      }
+      return val;
+    }
+
+    function buildBookingPayload() {
+      const title = document.getElementById("eventTitle").value.trim() || "-";
+      const type = document.getElementById("bookingType").value;
+      const icName = document.getElementById("icName").value.trim() || "-";
+      const rawContact = document.getElementById("contactValue").value.trim();
+      const contact = normalizeContact(rawContact);
+      const isOoc = contact.startsWith("((");
+      const date = eventDateInput.value || "-";
+      const slot = eventSlotInput.value;
+      const pkg = pkgSelect.value;
+      const notes = document.getElementById("notes").value.trim() || "-";
+      const availabilityRule = "Hétköznap 20:00–22:00, hétvégén rugalmas";
+
+      const summary = [
+        "La Parille Calle — Időpontfoglalás",
+        `Esemény: ${title}`,
+        `Típus: ${type}`,
+        `IC név: ${icName}`,
+        `Elérhetőség (${isOoc ? "OOC" : "IC"}): ${contact}`,
+        `Időpont: ${date} | ${slot}`,
+        `Elérhetőségi szabály: ${availabilityRule}`,
+        `Csomag: ${pkg}`,
+        `Részletek: ${notes}`,
+        "Székhely: Los Santos, Temple Sunrise blvd. 28235"
+      ].join("\n");
+
+      return { title, type, icName, contact, isOoc, date, slot, pkg, notes, availabilityRule, summary };
+    }
+
+    const statusEl = document.getElementById("copyStatus");
+    const receiptBox = document.getElementById("receiptBox");
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = buildBookingPayload();
+      const submitBtn = document.getElementById("submitBooking");
+
+      if (!FORMSPREE_ENDPOINT) {
+        await copyTextSafe(data.summary, "Vágólapra másolva.");
+        statusEl.textContent = "Nincs beállítva e-mail végpont — vágólapra másolva.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "Küldés folyamatban...";
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `La Parille Calle foglalás: ${data.title}`,
+            esemeny: data.title,
+            tipus: data.type,
+            ic_nev: data.icName,
+            elerhetoseg_tipus: data.isOoc ? "OOC ((Discord))" : "IC Telefonszám",
+            elerhetoseg: data.contact,
+            idopont: `${data.date} | ${data.slot}`,
+            elerhetosegi_szabaly: data.availabilityRule,
+            csomag: data.pkg,
+            reszletek: data.notes,
+            osszegzes: data.summary
+          })
+        });
+        if (!res.ok) throw new Error("HTTP error");
+        statusEl.textContent = "Elküldve e-mailre!";
+        receiptBox.textContent = `Elkészült foglalási összefoglaló:\n${data.summary}`;
+        receiptBox.classList.add("show");
+        e.target.reset();
+        syncSelectedPkgCard();
+        eventDateInput.min = todayStr;
+        slotHint.textContent = "";
+      } catch {
+        await copyTextSafe(data.summary, "Küldési hiba — vágólapra másolva.");
+        statusEl.textContent = "Küldési hiba — vágólapra másolva.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
