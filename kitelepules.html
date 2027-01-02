@@ -939,12 +939,25 @@
       font-size: 0.82rem;
       color: var(--gold-bright);
     }
+    .platter-dishes {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .platter-dish-row {
+      display: block;
+      line-height: 1.35;
+    }
     .dish-hover-link {
       color: var(--gold-bright);
       text-decoration: underline;
       text-decoration-style: dotted;
       text-underline-offset: 2px;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.16s ease;
     }
     .dish-hover-link:hover,
@@ -1428,32 +1441,54 @@
       {
         id: "tapas-tal",
         name: "Társasági Tapas Tál (~8–10 fő)",
-        sub: "Bocadillo de Calamares, Croquetas de Jamón, Patatas Bravas"
+        items: [
+          { dish: "Bocadillo de Calamares" },
+          { dish: "Croquetas de Jamón" },
+          { dish: "Patatas Bravas" }
+        ]
       },
       {
         id: "parrilla-tal",
         name: "Parrilla Grill Tál (~8–10 fő)",
-        sub: "Pinchos Morunos, Pincho de Pollo, Chorizo a la Parrilla"
+        items: [
+          { dish: "Pinchos Morunos" },
+          { dish: "Pincho de Pollo" },
+          { dish: "Chorizo a la Parrilla" }
+        ]
       },
       {
         id: "vegi-tal",
         name: "Vegetáriánus Válogatás (~6–8 fő)",
-        sub: "Tortilla Española, Patatas Bravas, Pan con Tomate"
+        items: [
+          { dish: "Tortilla Española" },
+          { dish: "Patatas Bravas" },
+          { dish: "Pan con Tomate" }
+        ]
       },
       {
         id: "vip-tal",
         name: "Ibérico VIP Hústál (~10–12 fő)",
-        sub: "Costillas BBQ Ibérico, Pinchos Morunos, Gambas al Ajillo"
+        items: [
+          { dish: "Costillas BBQ Ibérico" },
+          { dish: "Pinchos Morunos" },
+          { dish: "Gambas al Ajillo" }
+        ]
       },
       {
         id: "desszert-tal",
         name: "Churros & Édes Tál (~8–10 fő)",
-        sub: "Friss Churros con Chocolate válogatás"
+        items: [
+          { dish: "Churros con Chocolate", prefix: "Friss " }
+        ]
       },
       {
         id: "ital-pakk",
         name: "Spanyol Frissítő Pakk (10 adag)",
-        sub: "Sangría Sin Alcohol, Horchata de Chufa, Agua Fresca"
+        items: [
+          { dish: "Sangría Sin Alcohol" },
+          { dish: "Horchata de Chufa" },
+          { dish: "Agua Fresca" }
+        ]
       }
     ];
 
@@ -1474,10 +1509,16 @@
         const qty = platterCounts[p.id] || 0;
         const row = document.createElement("div");
         row.className = `platter-item${qty > 0 ? " active" : ""}`;
+        const itemsHtml = p.items
+          .map(it => {
+            const prefix = it.prefix ? `<span>${it.prefix}</span>` : "";
+            return `<span class="platter-dish-row">${prefix}<span class="dish-hover-link" tabindex="0" data-dish="${it.dish}">${it.dish}</span></span>`;
+          })
+          .join("");
         row.innerHTML = `
           <div class="platter-info">
             <div class="platter-name">${p.name}</div>
-            <div class="platter-sub">${formatDishSubHtml(p.sub)}</div>
+            <div class="platter-dishes">${itemsHtml}</div>
           </div>
           <div class="qty-ctrl">
             <button class="qty-btn" type="button" data-act="dec" aria-label="Kevesebb">−</button>
