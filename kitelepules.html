@@ -939,6 +939,69 @@
       font-size: 0.82rem;
       color: var(--gold-bright);
     }
+    .dish-hover-link {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+    .dish-hover-link:hover,
+    .dish-hover-link:focus-visible {
+      color: #fff;
+      text-decoration-style: solid;
+      outline: none;
+    }
+    .dish-preview-popover {
+      position: fixed;
+      z-index: 450;
+      width: min(290px, calc(100vw - 24px));
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(54, 30, 18, 0.98), rgba(24, 14, 8, 0.99));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .dish-preview-popover.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dish-preview-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #140b06;
+      margin-bottom: 9px;
+    }
+    .dish-preview-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dish-preview-img.drink img {
+      object-fit: contain;
+      padding: 4px;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .dish-preview-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+    .dish-preview-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
   </style>
 </head>
 <body>
@@ -1132,6 +1195,13 @@
 
   <button class="to-top" id="toTopBtn" type="button" title="Vissza a tetejére" aria-label="Vissza a tetejére">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="dish-preview-popover" id="dishPreviewPopover" aria-hidden="true">
+    <div class="dish-preview-img" id="dishPreviewImgWrap">
+      <img id="dishPreviewImg" src="" alt="" />
+    </div>
+    <div class="dish-preview-title" id="dishPreviewTitle"></div>
+    <div class="dish-preview-sub" id="dishPreviewSub"></div>
+  </div>
 
   <script>
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwlbzrqr";
@@ -1285,6 +1355,75 @@
       return val;
     }
 
+    const DISH_MEDIA = {
+      "Bocadillo de Calamares": { img: "./img/bocadillo-de-calamares.jpg", hint: "Ropogós tintahalkarikás spanyol bagett aiolival", drink: false },
+      "Croquetas de Jamón": { img: "./img/croquetas-de-jamon.jpg", hint: "Serrano sonkás besamel krokett", drink: false },
+      "Patatas Bravas": { img: "./img/patatas-bravas.jpg", hint: "Füstös, enyhén csípős bravas burgonyakockák", drink: false },
+      "Pinchos Morunos": { img: "./img/pinchos-morunos.jpg", hint: "Mór fűszeres sertésnyárs parázson sütve", drink: false },
+      "Pincho de Pollo": { img: "./img/pincho-de-pollo.jpg", hint: "Citrusos-fokhagymás csirkenyárs", drink: false },
+      "Chorizo a la Parrilla": { img: "./img/chorizo-a-la-parrilla.jpg", hint: "Roppanósra pirított spanyol chorizo", drink: false },
+      "Tortilla Española": { img: "./img/tortilla-espanola.jpg", hint: "Klasszikus burgonyás-hagymás spanyol omlett", drink: false },
+      "Pan con Tomate": { img: "./img/pan-con-tomate.jpg", hint: "Fokhagymás, paradicsomos pirított kenyér", drink: false },
+      "Costillas BBQ Ibérico": { img: "./img/costillas-bbq-iberico.jpg", hint: "Karamellizált sertésoldalas spanyol BBQ mázzal", drink: false },
+      "Gambas al Ajillo": { img: "./img/gambas-al-ajillo.jpg", hint: "Fokhagymás-chilis garnélarák olívaolajon", drink: false },
+      "Churros con Chocolate": { img: "./img/churros-con-chocolate.jpg", hint: "Fahéjas churros meleg étcsokoládéval", drink: false },
+      "Sangría Sin Alcohol": { img: "./img/sangria-sin-alcohol.jpg", hint: "Alkoholmentes gyümölcsbóla citrusokkal", drink: true },
+      "Horchata de Chufa": { img: "./img/horchata-de-chufa.jpg", hint: "Hűsítő valenciai tigrisdió-ital", drink: true },
+      "Agua Fresca": { img: "./img/agua-fresca-citrus.jpg", hint: "Frissen facsart citrusfrissítő mentával", drink: true }
+    };
+
+    const previewPopover = document.getElementById("dishPreviewPopover");
+    const previewImgWrap = document.getElementById("dishPreviewImgWrap");
+    const previewImg = document.getElementById("dishPreviewImg");
+    const previewTitle = document.getElementById("dishPreviewTitle");
+    const previewSub = document.getElementById("dishPreviewSub");
+
+    function showDishPreview(dishName, anchorEl) {
+      const meta = DISH_MEDIA[dishName];
+      if (!meta || !anchorEl) return;
+      previewTitle.textContent = dishName;
+      previewSub.textContent = meta.hint;
+      previewImgWrap.classList.toggle("drink", Boolean(meta.drink));
+      previewImg.alt = dishName;
+      previewImg.src = meta.img;
+
+      const rect = anchorEl.getBoundingClientRect();
+      const popW = Math.min(290, window.innerWidth - 24);
+      const popH = 235;
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+      let top = rect.top - popH - 10;
+      if (top < 74) top = rect.bottom + 10;
+
+      previewPopover.style.left = `${left}px`;
+      previewPopover.style.top = `${top}px`;
+      previewPopover.classList.add("show");
+      previewPopover.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDishPreview() {
+      previewPopover.classList.remove("show");
+      previewPopover.setAttribute("aria-hidden", "true");
+    }
+
+    function formatDishSubHtml(subText) {
+      return subText
+        .split(",")
+        .map(part => part.trim())
+        .map(part => {
+          const clean = part.replace(/^Friss\s+/i, "");
+          if (DISH_MEDIA[part]) {
+            return `<span class="dish-hover-link" tabindex="0" data-dish="${part}">${part}</span>`;
+          }
+          if (DISH_MEDIA[clean]) {
+            const prefix = part.slice(0, part.length - clean.length);
+            return `${prefix}<span class="dish-hover-link" tabindex="0" data-dish="${clean}">${clean}</span>`;
+          }
+          return part;
+        })
+        .join(", ");
+    }
+
     const PLATTERS = [
       {
         id: "tapas-tal",
@@ -1338,7 +1477,7 @@
         row.innerHTML = `
           <div class="platter-info">
             <div class="platter-name">${p.name}</div>
-            <div class="platter-sub">${p.sub}</div>
+            <div class="platter-sub">${formatDishSubHtml(p.sub)}</div>
           </div>
           <div class="qty-ctrl">
             <button class="qty-btn" type="button" data-act="dec" aria-label="Kevesebb">−</button>
@@ -1346,10 +1485,30 @@
             <button class="qty-btn" type="button" data-act="inc" aria-label="Több">+</button>
           </div>
         `;
+        row.querySelectorAll(".dish-hover-link").forEach(el => {
+          const dish = el.dataset.dish;
+          el.addEventListener("mouseenter", () => showDishPreview(dish, el));
+          el.addEventListener("mouseleave", hideDishPreview);
+          el.addEventListener("focus", () => showDishPreview(dish, el));
+          el.addEventListener("blur", hideDishPreview);
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (previewPopover.classList.contains("show") && previewTitle.textContent === dish) {
+              hideDishPreview();
+            } else {
+              showDishPreview(dish, el);
+            }
+          });
+        });
         row.querySelector('[data-act="dec"]').addEventListener("click", () => {
           if ((platterCounts[p.id] || 0) > 0) {
             platterCounts[p.id]--;
-            renderPlatters();
+            window.addEventListener("scroll", hideDishPreview, { passive: true });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".dish-hover-link")) hideDishPreview();
+    });
+    renderPlatters();
           }
         });
         row.querySelector('[data-act="inc"]').addEventListener("click", () => {
