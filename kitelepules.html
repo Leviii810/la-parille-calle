@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Parille Calle — Kitelepülés &amp; Időpontfoglalás</title>
+  <title>La Parille Calle — Kitelepülés & Időpontfoglalás</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+
     :root {
       --bg-dark: #180e08;
       --bg-card: #2c190f;
@@ -117,7 +118,10 @@
       color: #fff !important;
     }
 
-    header.hero-compact { padding: 24px 0 10px; text-align: center; }
+    header.hero-compact {
+      padding: 24px 0 10px;
+      text-align: center;
+    }
     .hero-top-line {
       display: flex;
       align-items: center;
@@ -144,8 +148,16 @@
       background: var(--gold-bright);
       box-shadow: 0 0 10px var(--gold-bright);
     }
-    .lead-inline { color: var(--muted); font-size: 0.92rem; }
-    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .lead-inline {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
     .btn {
       position: relative;
@@ -198,7 +210,12 @@
       font-size: 0.92rem;
     }
     .status-strip strong { color: var(--gold-bright); }
-    .live-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
     .live-dot {
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--live-catering);
@@ -213,6 +230,8 @@
     }
 
     section { padding: 54px 0; scroll-margin-top: 78px; }
+    section#etlap { padding-top: 20px; }
+
     .sec-head { text-align: center; margin-bottom: 30px; }
     .ornament {
       display: flex;
@@ -232,7 +251,13 @@
       background: linear-gradient(90deg, transparent, var(--gold));
     }
     .ornament::after { transform: scaleX(-1); }
-    h2 { font-family: 'Cinzel', serif; font-size: clamp(1.65rem, 3.6vw, 2.5rem); letter-spacing: 0.06em; color: var(--cream); }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      letter-spacing: 0.06em;
+      color: var(--cream);
+    }
     .sec-sub { color: var(--muted); margin-top: 6px; }
 
     .grid {
@@ -240,6 +265,7 @@
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
       gap: 20px;
     }
+
     .card {
       position: relative;
       display: flex;
@@ -256,8 +282,17 @@
       border-color: var(--border-strong);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-family: 'Cinzel', serif; font-size: 1.06rem; color: var(--cream); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.06rem;
+      color: var(--cream);
+    }
     .tag {
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -270,264 +305,31 @@
       white-space: nowrap;
     }
     .card p { color: var(--muted); font-size: 0.92rem; margin-top: 9px; }
-    .card-meta { margin-top: 10px; font-size: 0.78rem; color: var(--gold-bright); opacity: 0.9; }
-    .pkg-pick-row { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pkg-card.selected { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright), 0 18px 36px rgba(0, 0, 0, 0.5); }
-
-    .booking-panel {
-      margin-top: 34px;
-      padding: 34px clamp(18px, 4vw, 40px);
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(44, 25, 15, 0.94), rgba(25, 14, 9, 0.97));
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-    }
-    .booking-panel-head { margin-bottom: 14px; }
-    .booking-panel-head h3 { font-family: 'Cinzel', serif; font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--cream); margin-top: 8px; }
-
-    .warn-box {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid rgba(245, 210, 133, 0.55);
-      background: linear-gradient(90deg, rgba(184, 74, 27, 0.28), rgba(44, 25, 15, 0.92));
-      color: var(--cream);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-    .warn-box strong { color: var(--gold-bright); letter-spacing: 0.06em; text-transform: uppercase; }
-    .slot-hint { margin-top: 6px; font-size: 0.82rem; color: var(--gold-bright); min-height: 1.2em; }
-
-    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #160d08;
-      color: var(--cream);
-      font-family: inherit;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(245, 210, 133, 0.16);
-    }
-
-    .platter-box {
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(20, 11, 6, 0.72);
-      padding: 16px;
-    }
-    .platter-box-head {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .platter-box-head strong { color: var(--gold-bright); font-size: 0.92rem; letter-spacing: 0.04em; }
-    .platter-optional-note {
-      justify-self: center;
-      font-size: 0.92rem;
-      font-weight: 600;
+    .card-meta {
+      margin-top: 10px;
+      font-size: 0.78rem;
       color: var(--gold-bright);
-      background: rgba(184, 74, 27, 0.24);
-      border: 1px solid var(--border-strong);
-      padding: 5px 18px;
-      border-radius: 999px;
-      text-align: center;
+      opacity: 0.9;
     }
+
     @media (max-width: 760px) {
-      .platter-box-head { grid-template-columns: 1fr; justify-items: start; }
-      .platter-optional-note { justify-self: start; }
+      .nav-inner { flex-wrap: wrap; padding: 8px 0; }
     }
 
-    .platter-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-      gap: 12px;
-    }
-    /* Új, tiszta 2 oszlopos / 2 soros kártya-elrendezés */
-    .platter-item {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        "info qty"
-        "info meta";
-      align-items: stretch;
-      column-gap: 14px;
-      row-gap: 10px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(217, 164, 65, 0.22);
-      background: rgba(38, 21, 13, 0.86);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .platter-item.active {
-      border-color: var(--gold-bright);
-      background: rgba(68, 35, 19, 0.92);
-    }
-    .platter-info { grid-area: info; min-width: 0; }
-    .platter-name { font-weight: 700; font-size: 0.92rem; color: var(--cream); line-height: 1.3; }
-    .platter-dishes {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .platter-dish-row { display: block; line-height: 1.35; }
-
-    .qty-ctrl {
-      grid-area: qty;
-      align-self: start;
-      justify-self: end;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #140b06;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 4px 6px;
-    }
-    .qty-btn {
-      width: 26px; height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(44, 25, 15, 0.95);
-      color: var(--gold-bright);
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.16s ease;
-    }
-    .qty-btn:hover { border-color: var(--gold-bright); background: var(--terracotta); color: #fff; }
-    .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.88rem; color: var(--cream); }
-
-    /* Jobb alsó sarok: ár + kompakt, egysoros jelvény(ek) alatta */
-    .platter-corner-meta {
-      grid-area: meta;
-      align-self: end;
-      justify-self: end;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      text-align: right;
-    }
-    .platter-price {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: rgba(217, 164, 65, 0.14);
-      border: 1px solid rgba(217, 164, 65, 0.38);
-      padding: 2px 9px;
-      border-radius: 7px;
-      white-space: nowrap;
-    }
-    .platter-badges-mini {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .platter-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1px solid rgba(73, 209, 125, 0.42);
-      background: rgba(73, 209, 125, 0.14);
-      color: #9df0bc;
-      white-space: nowrap;
-      line-height: 1.35;
-    }
-    .platter-badge.savings {
-      border-color: rgba(245, 210, 133, 0.48);
-      background: rgba(184, 74, 27, 0.24);
-      color: var(--gold-bright);
-    }
-
-    .platter-summary-bar {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(217, 164, 65, 0.15);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--gold-bright);
-    }
-
-    .submit-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .submit-summary { font-size: 0.88rem; color: var(--gold-bright); font-weight: 600; }
-    .receipt-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(22, 13, 8, 0.85);
-      font-size: 0.86rem;
-      color: var(--cream);
-      white-space: pre-line;
-      display: none;
-    }
-    .receipt-box.show { display: block; }
-    .receipt-actions { margin-top: 10px; display: none; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .receipt-actions.show { display: flex; }
-
-    .dish-hover-link {
-      color: var(--gold-bright);
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-underline-offset: 2px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.16s ease;
-    }
-    .dish-hover-link:hover, .dish-hover-link:focus-visible { color: #fff; text-decoration-style: solid; outline: none; }
-
-    .dish-preview-popover {
-      position: fixed;
-      z-index: 450;
-      width: min(290px, calc(100vw - 24px));
-      padding: 12px;
-      border-radius: 14px;
-      background: linear-gradient(165deg, rgba(54, 30, 18, 0.98), rgba(24, 14, 8, 0.99));
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
-      pointer-events: none;
+    .reveal {
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .dish-preview-popover.show { opacity: 1; transform: translateY(0); }
-    .dish-preview-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #140b06;
-      margin-bottom: 9px;
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .wrap { padding: 0 14px; }
+      .brand-mini { font-size: 0.78rem; letter-spacing: 0.08em; white-space: normal; }
+      .brand-mini span { display: none; }
+      .status-strip { padding: 12px 14px; font-size: 0.85rem; }
+      .card { padding: 16px; }
     }
-    .dish-preview-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dish-preview-img.drink img { object-fit: contain; padding: 4px; background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98)); }
-    .dish-preview-title { font-family: 'Cinzel', serif; font-size: 0.92rem; color: var(--gold-bright); margin-bottom: 3px; }
-    .dish-preview-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
 
     .toast {
       position: fixed;
@@ -556,7 +358,8 @@
       right: 18px;
       bottom: 18px;
       z-index: 120;
-      width: 42px; height: 42px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(44, 25, 15, 0.92);
@@ -570,14 +373,77 @@
     .to-top.show { opacity: 1; pointer-events: auto; }
     .to-top:hover { transform: translateY(-2px); border-color: var(--gold-bright); }
 
+    .warn-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(245, 210, 133, 0.55);
+      background: linear-gradient(90deg, rgba(184, 74, 27, 0.28), rgba(44, 25, 15, 0.92));
+      color: var(--cream);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .warn-box strong {
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .slot-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      min-height: 1.2em;
+    }
+    .receipt-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(22, 13, 8, 0.85);
+      font-size: 0.86rem;
+      color: var(--cream);
+      white-space: pre-line;
+      display: none;
+    }
+    .receipt-box.show { display: block; }
+    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.78rem; color: var(--gold-bright); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #160d08;
+      color: var(--cream);
+      font-family: inherit;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(245, 210, 133, 0.16);
+    }
+
     footer {
       scroll-margin-top: 78px;
       border-top: 1px solid rgba(217, 164, 65, 0.2);
       padding: 46px 0 58px;
       background: rgba(16, 9, 5, 0.65);
     }
-    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; align-items: start; }
-    .footer-title { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 0.95rem; letter-spacing: 0.12em; margin-bottom: 10px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .footer-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
     .footer-line { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
     .footer-copy {
       margin-top: 30px;
@@ -588,15 +454,301 @@
       font-size: 0.84rem;
     }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .booking-panel {
+      margin-top: 34px;
+      padding: 34px clamp(18px, 4vw, 40px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 25, 15, 0.94), rgba(25, 14, 9, 0.97));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .booking-panel-head {
+      margin-bottom: 14px;
+    }
+    .booking-panel-head h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      color: var(--cream);
+      margin-top: 8px;
+    }
+    .pkg-card.selected {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 1px var(--gold-bright), 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+    .pkg-pick-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .platter-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(20, 11, 6, 0.72);
+      padding: 16px;
+    }
+    .platter-box-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .platter-box-head strong {
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+    .platter-optional-note {
+      justify-self: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(184, 74, 27, 0.24);
+      border: 1px solid var(--border-strong);
+      padding: 5px 18px;
+      border-radius: 999px;
+      text-align: center;
+    }
     @media (max-width: 760px) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .wrap { padding: 0 14px; }
-      .brand-mini { font-size: 0.78rem; letter-spacing: 0.08em; white-space: normal; }
-      .brand-mini span { display: none; }
-      .status-strip { padding: 12px 14px; font-size: 0.85rem; }
-      .card { padding: 16px; }
+      .platter-box-head {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+      .platter-optional-note {
+        justify-self: start;
+      }
+    }
+    .platter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 12px;
+    }
+    /* Szisztematikus 2 oszlopos / 2 soros elrendezés: balra info, jobb fent qty, jobb lent ár + kedvezmény */
+    .platter-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "info qty"
+        "info meta";
+      align-items: stretch;
+      column-gap: 16px;
+      row-gap: 10px;
+      padding: 14px 16px;
+      min-height: 124px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 164, 65, 0.22);
+      background: rgba(38, 21, 13, 0.86);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .platter-item.active {
+      border-color: var(--gold-bright);
+      background: rgba(68, 35, 19, 0.92);
+    }
+    .platter-info {
+      grid-area: info;
+      min-width: 0;
+    }
+    .platter-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .platter-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--cream);
+      line-height: 1.3;
+    }
+    .platter-corner-meta {
+      grid-area: meta;
+      align-self: end;
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .platter-price {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.38);
+      padding: 2px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .platter-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 209, 125, 0.45);
+      background: rgba(73, 209, 125, 0.14);
+      color: #9df0bc;
+      white-space: nowrap;
+    }
+    .platter-badge.savings {
+      border-color: rgba(245, 210, 133, 0.55);
+      background: rgba(184, 74, 27, 0.25);
+      color: var(--gold-bright);
+    }
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .submit-summary {
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .receipt-actions {
+      margin-top: 10px;
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .receipt-actions.show {
+      display: flex;
+    }
+    .qty-ctrl {
+      grid-area: qty;
+      align-self: start;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      background: #140b06;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(44, 25, 15, 0.95);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.16s ease;
+    }
+    .qty-btn:hover {
+      border-color: var(--gold-bright);
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+    .platter-summary-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(217, 164, 65, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
+    .platter-dishes {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .platter-dish-row {
+      display: block;
+      line-height: 1.35;
+    }
+    .dish-hover-link {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+    .dish-hover-link:hover,
+    .dish-hover-link:focus-visible {
+      color: #fff;
+      text-decoration-style: solid;
+      outline: none;
+    }
+    .dish-preview-popover {
+      position: fixed;
+      z-index: 450;
+      width: min(290px, calc(100vw - 24px));
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(54, 30, 18, 0.98), rgba(24, 14, 8, 0.99));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .dish-preview-popover.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dish-preview-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #140b06;
+      margin-bottom: 9px;
+    }
+    .dish-preview-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dish-preview-img.drink img {
+      object-fit: contain;
+      padding: 4px;
+      background: radial-gradient(circle at center, rgba(64, 35, 20, 0.72), rgba(16, 9, 5, 0.98));
+    }
+    .dish-preview-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+    .dish-preview-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
     }
   </style>
 </head>
@@ -861,8 +1013,13 @@
     }
     updateLiveStatus();
 
-    document.getElementById("copyPhoneBtn").addEventListener("click", () => copyTextSafe("+38-77-635-5411", "IC telefonszám másolva."));
-    document.getElementById("copyAddressBtn").addEventListener("click", () => copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva."));
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      copyTextSafe("+38-77-635-5411", "IC telefonszám másolva.");
+    });
+
+    document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
+    });
 
     const bar = document.getElementById("progressBar");
     const toTopBtn = document.getElementById("toTopBtn");
@@ -897,6 +1054,7 @@
 
     const pkgSelect = document.getElementById("pkgSelect");
     const pkgCards = [...document.querySelectorAll(".pkg-card")];
+
     function syncSelectedPkgCard() {
       pkgCards.forEach(c => c.classList.toggle("selected", c.dataset.pkg === pkgSelect.value));
     }
@@ -904,7 +1062,8 @@
     pkgSelect.addEventListener("change", syncSelectedPkgCard);
 
     pkgCards.forEach(card => {
-      card.querySelector(".pick-pkg-btn").addEventListener("click", () => {
+      const btn = card.querySelector(".pick-pkg-btn");
+      btn.addEventListener("click", () => {
         pkgSelect.value = card.dataset.pkg;
         syncSelectedPkgCard();
         document.getElementById("foglalas").scrollIntoView({ behavior: "smooth" });
@@ -915,13 +1074,17 @@
     const eventDateInput = document.getElementById("eventDate");
     const eventSlotInput = document.getElementById("eventSlot");
     const slotHint = document.getElementById("slotHint");
+
     const todayStr = new Date().toISOString().split("T")[0];
     eventDateInput.min = todayStr;
 
     function updateSlotHint() {
       const dateVal = eventDateInput.value;
       const slotVal = eventSlotInput.value;
-      if (!dateVal) { slotHint.textContent = ""; return; }
+      if (!dateVal) {
+        slotHint.textContent = "";
+        return;
+      }
       const d = new Date(`${dateVal}T12:00:00`);
       const isWeekend = d.getDay() === 0 || d.getDay() === 6;
       if (!isWeekend && !slotVal.startsWith("20:00–22:00")) {
@@ -1002,49 +1165,71 @@
         id: "tapas-tal",
         name: "Társasági Tapas Tál (~8–10 fő)",
         unitPrice: 8900,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "",
-        items: [{ dish: "Bocadillo de Calamares" }, { dish: "Croquetas de Jamón" }, { dish: "Patatas Bravas" }]
+        items: [
+          { dish: "Bocadillo de Calamares" },
+          { dish: "Croquetas de Jamón" },
+          { dish: "Patatas Bravas" }
+        ]
       },
       {
         id: "parrilla-tal",
         name: "Parrilla Grill Tál (~8–10 fő)",
         unitPrice: 9400,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "",
-        items: [{ dish: "Pinchos Morunos" }, { dish: "Pincho de Pollo" }, { dish: "Chorizo a la Parrilla" }]
+        items: [
+          { dish: "Pinchos Morunos" },
+          { dish: "Pincho de Pollo" },
+          { dish: "Chorizo a la Parrilla" }
+        ]
       },
       {
         id: "vegi-tal",
         name: "Vegetáriánus Válogatás (~6–8 fő)",
         unitPrice: 6800,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "Vega",
-        items: [{ dish: "Tortilla Española" }, { dish: "Patatas Bravas" }, { dish: "Pan con Tomate" }]
+        items: [
+          { dish: "Tortilla Española" },
+          { dish: "Patatas Bravas" },
+          { dish: "Pan con Tomate" }
+        ]
       },
       {
         id: "vip-tal",
         name: "Ibérico VIP Hústál (~10–12 fő)",
         unitPrice: 11900,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "",
-        items: [{ dish: "Costillas BBQ Ibérico" }, { dish: "Pinchos Morunos" }, { dish: "Gambas al Ajillo" }]
+        items: [
+          { dish: "Costillas BBQ Ibérico" },
+          { dish: "Pinchos Morunos" },
+          { dish: "Gambas al Ajillo" }
+        ]
       },
       {
         id: "desszert-tal",
         name: "Churros & Édes Tál (~8–10 fő)",
         unitPrice: 6400,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "Vega",
-        items: [{ dish: "Churros con Chocolate", prefix: "Friss " }]
+        items: [
+          { dish: "Churros con Chocolate" }
+        ]
       },
       {
         id: "ital-pakk",
         name: "Spanyol Frissítő Pakk (10 adag)",
         unitPrice: 7500,
-        savings: "~15% kedvezmény",
+        savings: "~15% csomagkedvezmény",
         dietBadge: "Alkoholmentes",
-        items: [{ dish: "Sangría Sin Alcohol" }, { dish: "Horchata de Chufa" }, { dish: "Agua Fresca" }]
+        items: [
+          { dish: "Sangría Sin Alcohol" },
+          { dish: "Horchata de Chufa" },
+          { dish: "Agua Fresca" }
+        ]
       }
     ];
 
@@ -1054,7 +1239,9 @@
     const clearPlattersBtn = document.getElementById("clearPlattersBtn");
 
     function getSelectedPlatters() {
-      return PLATTERS.filter(p => (platterCounts[p.id] || 0) > 0).map(p => ({ ...p, qty: platterCounts[p.id] }));
+      return PLATTERS
+        .filter(p => (platterCounts[p.id] || 0) > 0)
+        .map(p => ({ ...p, qty: platterCounts[p.id] }));
     }
 
     function renderPlatters() {
@@ -1063,20 +1250,21 @@
         const qty = platterCounts[p.id] || 0;
         const row = document.createElement("div");
         row.className = `platter-item${qty > 0 ? " active" : ""}`;
-
-        const itemsHtml = p.items.map(it => {
-          const prefix = it.prefix ? `<span>${it.prefix}</span>` : "";
-          return `<span class="platter-dish-row">${prefix}<span class="dish-hover-link" tabindex="0" data-dish="${it.dish}">${it.dish}</span></span>`;
-        }).join("");
-
-        const badgesHtml = [
-          p.savings ? `<span class="platter-badge savings">${p.savings}</span>` : "",
-          p.dietBadge ? `<span class="platter-badge">${p.dietBadge}</span>` : ""
-        ].filter(Boolean).join("");
-
+        const itemsHtml = p.items
+          .map(it => `<span class="platter-dish-row"><span class="dish-hover-link" tabindex="0" data-dish="${it.dish}">${it.dish}</span></span>`)
+          .join("");
+        const dietHtml = p.dietBadge
+          ? `<span class="platter-badge">${p.dietBadge}</span>`
+          : "";
+        const savingsHtml = p.savings
+          ? `<span class="platter-badge savings">${p.savings}</span>`
+          : "";
         row.innerHTML = `
           <div class="platter-info">
-            <div class="platter-name">${p.name}</div>
+            <div class="platter-title-row">
+              <div class="platter-name">${p.name}</div>
+              ${dietHtml}
+            </div>
             <div class="platter-dishes">${itemsHtml}</div>
           </div>
           <div class="qty-ctrl">
@@ -1086,10 +1274,9 @@
           </div>
           <div class="platter-corner-meta">
             <span class="platter-price">${p.unitPrice}$ / db</span>
-            <div class="platter-badges-mini">${badgesHtml}</div>
+            ${savingsHtml}
           </div>
         `;
-
         row.querySelectorAll(".dish-hover-link").forEach(el => {
           const dish = el.dataset.dish;
           el.addEventListener("mouseenter", () => showDishPreview(dish, el));
@@ -1106,7 +1293,6 @@
             }
           });
         });
-
         row.querySelector('[data-act="dec"]').addEventListener("click", () => {
           if ((platterCounts[p.id] || 0) > 0) {
             platterCounts[p.id]--;
@@ -1134,7 +1320,6 @@
         if (submitSummaryEl) submitSummaryEl.textContent = `${totalQty} tál • ${total}$`;
       }
     }
-
     window.addEventListener("scroll", hideDishPreview, { passive: true });
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".dish-hover-link")) hideDishPreview();
@@ -1150,7 +1335,8 @@
       const title = document.getElementById("eventTitle").value.trim() || "-";
       const type = document.getElementById("bookingType").value;
       const icName = document.getElementById("icName").value.trim() || "-";
-      const contact = normalizeContact(document.getElementById("contactValue").value.trim());
+      const rawContact = document.getElementById("contactValue").value.trim();
+      const contact = normalizeContact(rawContact);
       const isOoc = contact.startsWith("((");
       const date = eventDateInput.value || "-";
       const slot = eventSlotInput.value;
@@ -1235,7 +1421,6 @@
         submitBtn.disabled = false;
       }
     });
-
     const copyReceiptBtn = document.getElementById("copyReceiptBtn");
     if (copyReceiptBtn) {
       copyReceiptBtn.addEventListener("click", () => {
