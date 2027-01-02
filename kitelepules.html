@@ -895,6 +895,51 @@
       padding: 1px 8px;
       border-radius: 6px;
     }
+    .platter-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .platter-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 209, 125, 0.45);
+      background: rgba(73, 209, 125, 0.14);
+      color: #9df0bc;
+    }
+    .platter-badge.savings {
+      border-color: rgba(245, 210, 133, 0.55);
+      background: rgba(184, 74, 27, 0.25);
+      color: var(--gold-bright);
+    }
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .submit-summary {
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .receipt-actions {
+      margin-top: 10px;
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .receipt-actions.show {
+      display: flex;
+    }
     .platter-sub {
       font-size: 0.78rem;
       color: var(--muted);
@@ -1178,11 +1223,17 @@
               <label for="notes">Helyszín, várható létszám &amp; egyedi kérés (opcionális)</label>
               <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, várható létszám, külön fogások vagy egyedi megjegyzés..."></textarea>
             </div>
-            <div class="actions" style="justify-content: space-between; align-items: center;">
-              <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
+            <div class="submit-row">
+              <div class="actions" style="justify-content: flex-start; align-items: center;">
+                <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
+                <span class="submit-summary" id="submitPlatterSummary">0 tál • 0$</span>
+              </div>
               <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
             </div>
             <div class="receipt-box" id="receiptBox"></div>
+            <div class="receipt-actions" id="receiptActions">
+              <button class="btn sm" id="copyReceiptBtn" type="button">Összefoglaló másolása</button>
+            </div>
           </form>
         </div>
       </div>
@@ -1453,6 +1504,8 @@
         id: "tapas-tal",
         name: "Társasági Tapas Tál (~8–10 fő)",
         unitPrice: 8900,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "",
         items: [
           { dish: "Bocadillo de Calamares" },
           { dish: "Croquetas de Jamón" },
@@ -1463,6 +1516,8 @@
         id: "parrilla-tal",
         name: "Parrilla Grill Tál (~8–10 fő)",
         unitPrice: 9400,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "",
         items: [
           { dish: "Pinchos Morunos" },
           { dish: "Pincho de Pollo" },
@@ -1473,6 +1528,8 @@
         id: "vegi-tal",
         name: "Vegetáriánus Válogatás (~6–8 fő)",
         unitPrice: 6800,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "Vega",
         items: [
           { dish: "Tortilla Española" },
           { dish: "Patatas Bravas" },
@@ -1483,6 +1540,8 @@
         id: "vip-tal",
         name: "Ibérico VIP Hústál (~10–12 fő)",
         unitPrice: 11900,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "",
         items: [
           { dish: "Costillas BBQ Ibérico" },
           { dish: "Pinchos Morunos" },
@@ -1493,6 +1552,8 @@
         id: "desszert-tal",
         name: "Churros & Édes Tál (~8–10 fő)",
         unitPrice: 6400,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "Vega",
         items: [
           { dish: "Churros con Chocolate", prefix: "Friss " }
         ]
@@ -1501,6 +1562,8 @@
         id: "ital-pakk",
         name: "Spanyol Frissítő Pakk (10 adag)",
         unitPrice: 7500,
+        savings: "~15% csomagkedvezmény",
+        dietBadge: "Alkoholmentes",
         items: [
           { dish: "Sangría Sin Alcohol" },
           { dish: "Horchata de Chufa" },
@@ -1532,10 +1595,17 @@
             return `<span class="platter-dish-row">${prefix}<span class="dish-hover-link" tabindex="0" data-dish="${it.dish}">${it.dish}</span></span>`;
           })
           .join("");
+        const badgesHtml = [
+          p.savings ? `<span class="platter-badge savings">${p.savings}</span>` : "",
+          p.dietBadge ? `<span class="platter-badge">${p.dietBadge}</span>` : ""
+        ].filter(Boolean).join("");
         row.innerHTML = `
           <div class="platter-info">
             <div class="platter-name">${p.name}</div>
-            <div class="platter-price">${p.unitPrice}$ / db</div>
+            <div class="platter-meta-row">
+              <span class="platter-price">${p.unitPrice}$ / db</span>
+              ${badgesHtml}
+            </div>
             <div class="platter-dishes">${itemsHtml}</div>
           </div>
           <div class="qty-ctrl">
@@ -1563,11 +1633,7 @@
         row.querySelector('[data-act="dec"]').addEventListener("click", () => {
           if ((platterCounts[p.id] || 0) > 0) {
             platterCounts[p.id]--;
-            window.addEventListener("scroll", hideDishPreview, { passive: true });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".dish-hover-link")) hideDishPreview();
-    });
-    renderPlatters();
+            renderPlatters();
           }
         });
         row.querySelector('[data-act="inc"]').addEventListener("click", () => {
@@ -1578,15 +1644,23 @@
       });
 
       const selected = getSelectedPlatters();
+      const submitSummaryEl = document.getElementById("submitPlatterSummary");
       if (!selected.length) {
         platterSummaryText.textContent = "Nincs előrendelt tál (helyszíni egyeztetés).";
         clearPlattersBtn.style.display = "none";
+        if (submitSummaryEl) submitSummaryEl.textContent = "0 tál • 0$";
       } else {
+        const totalQty = selected.reduce((sum, s) => sum + s.qty, 0);
         const total = selected.reduce((sum, s) => sum + s.qty * s.unitPrice, 0);
         platterSummaryText.textContent = "Kiválasztva: " + selected.map(s => `${s.qty}× ${s.name} (${s.qty * s.unitPrice}$)`).join(", ") + ` — Összesen: ${total}$`;
         clearPlattersBtn.style.display = "inline-flex";
+        if (submitSummaryEl) submitSummaryEl.textContent = `${totalQty} tál • ${total}$`;
       }
     }
+    window.addEventListener("scroll", hideDishPreview, { passive: true });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".dish-hover-link")) hideDishPreview();
+    });
     renderPlatters();
 
     clearPlattersBtn.addEventListener("click", () => {
@@ -1669,6 +1743,8 @@
         statusEl.textContent = "Elküldve e-mailre!";
         receiptBox.textContent = `Elkészült foglalási összefoglaló:\n${data.summary}`;
         receiptBox.classList.add("show");
+        const receiptActions = document.getElementById("receiptActions");
+        if (receiptActions) receiptActions.classList.add("show");
         e.target.reset();
         Object.keys(platterCounts).forEach(k => delete platterCounts[k]);
         renderPlatters();
@@ -1682,6 +1758,13 @@
         submitBtn.disabled = false;
       }
     });
+    const copyReceiptBtn = document.getElementById("copyReceiptBtn");
+    if (copyReceiptBtn) {
+      copyReceiptBtn.addEventListener("click", () => {
+        const txt = receiptBox.textContent.replace(/^Elkészült foglalási összefoglaló:\s*/, "");
+        copyTextSafe(txt, "Foglalási összefoglaló másolva.");
+      });
+    }
   </script>
 </body>
 </html>
