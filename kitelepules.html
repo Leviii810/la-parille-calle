@@ -884,6 +884,17 @@
       font-size: 0.9rem;
       color: var(--cream);
     }
+    .platter-price {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.35);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
     .platter-sub {
       font-size: 0.78rem;
       color: var(--muted);
@@ -1441,6 +1452,7 @@
       {
         id: "tapas-tal",
         name: "Társasági Tapas Tál (~8–10 fő)",
+        unitPrice: 8900,
         items: [
           { dish: "Bocadillo de Calamares" },
           { dish: "Croquetas de Jamón" },
@@ -1450,6 +1462,7 @@
       {
         id: "parrilla-tal",
         name: "Parrilla Grill Tál (~8–10 fő)",
+        unitPrice: 9400,
         items: [
           { dish: "Pinchos Morunos" },
           { dish: "Pincho de Pollo" },
@@ -1459,6 +1472,7 @@
       {
         id: "vegi-tal",
         name: "Vegetáriánus Válogatás (~6–8 fő)",
+        unitPrice: 6800,
         items: [
           { dish: "Tortilla Española" },
           { dish: "Patatas Bravas" },
@@ -1468,6 +1482,7 @@
       {
         id: "vip-tal",
         name: "Ibérico VIP Hústál (~10–12 fő)",
+        unitPrice: 11900,
         items: [
           { dish: "Costillas BBQ Ibérico" },
           { dish: "Pinchos Morunos" },
@@ -1477,13 +1492,15 @@
       {
         id: "desszert-tal",
         name: "Churros & Édes Tál (~8–10 fő)",
+        unitPrice: 6400,
         items: [
-          { dish: "Churros con Chocolate" }
+          { dish: "Churros con Chocolate", prefix: "Friss " }
         ]
       },
       {
         id: "ital-pakk",
         name: "Spanyol Frissítő Pakk (10 adag)",
+        unitPrice: 7500,
         items: [
           { dish: "Sangría Sin Alcohol" },
           { dish: "Horchata de Chufa" },
@@ -1518,6 +1535,7 @@
         row.innerHTML = `
           <div class="platter-info">
             <div class="platter-name">${p.name}</div>
+            <div class="platter-price">${p.unitPrice}$ / db</div>
             <div class="platter-dishes">${itemsHtml}</div>
           </div>
           <div class="qty-ctrl">
@@ -1564,7 +1582,8 @@
         platterSummaryText.textContent = "Nincs előrendelt tál (helyszíni egyeztetés).";
         clearPlattersBtn.style.display = "none";
       } else {
-        platterSummaryText.textContent = "Kiválasztva: " + selected.map(s => `${s.qty}× ${s.name}`).join(", ");
+        const total = selected.reduce((sum, s) => sum + s.qty * s.unitPrice, 0);
+        platterSummaryText.textContent = "Kiválasztva: " + selected.map(s => `${s.qty}× ${s.name} (${s.qty * s.unitPrice}$)`).join(", ") + ` — Összesen: ${total}$`;
         clearPlattersBtn.style.display = "inline-flex";
       }
     }
@@ -1586,8 +1605,9 @@
       const slot = eventSlotInput.value;
       const pkg = pkgSelect.value;
       const selectedPlatters = getSelectedPlatters();
+      const plattersTotal = selectedPlatters.reduce((sum, s) => sum + s.qty * s.unitPrice, 0);
       const plattersText = selectedPlatters.length
-        ? selectedPlatters.map(s => `${s.qty}× ${s.name}`).join(", ")
+        ? selectedPlatters.map(s => `${s.qty}× ${s.name} (${s.qty * s.unitPrice}$)`).join(", ") + ` | Összesen: ${plattersTotal}$`
         : "Nincs előrendelt tál (helyszíni egyeztetés)";
       const notes = document.getElementById("notes").value.trim() || "-";
       const availabilityRule = "Hétköznap 20:00–22:00, hétvégén rugalmas";
