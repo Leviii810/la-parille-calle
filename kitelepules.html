@@ -818,6 +818,116 @@
       align-items: center;
       gap: 10px;
     }
+    .platter-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(20, 11, 6, 0.72);
+      padding: 16px;
+    }
+    .platter-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .platter-box-head strong {
+      color: var(--gold-bright);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+    .platter-optional-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(184, 74, 27, 0.16);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .platter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 10px;
+    }
+    .platter-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(217, 164, 65, 0.22);
+      background: rgba(38, 21, 13, 0.86);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .platter-item.active {
+      border-color: var(--gold-bright);
+      background: rgba(68, 35, 19, 0.92);
+    }
+    .platter-info {
+      min-width: 0;
+    }
+    .platter-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+    .platter-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      background: #140b06;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(44, 25, 15, 0.95);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.16s ease;
+    }
+    .qty-btn:hover {
+      border-color: var(--gold-bright);
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+    .platter-summary-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(217, 164, 65, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+    }
   </style>
 </head>
 <body>
@@ -953,9 +1063,22 @@
                 <option value="Egyedi Esemény (VIP / Céges)">Egyedi Esemény (VIP / Céges)</option>
               </select>
             </div>
+
+            <div class="platter-box">
+              <div class="platter-box-head">
+                <strong>FIX Tálak előrendelése</strong>
+                <span class="platter-optional-note">Az ételeket nem kötelező előre rendelni!</span>
+              </div>
+              <div class="platter-list" id="platterList"></div>
+              <div class="platter-summary-bar">
+                <span id="platterSummaryText">Nincs előrendelt tál (helyszíni egyeztetés).</span>
+                <button class="btn sm" id="clearPlattersBtn" type="button" style="display:none;">Tálak törlése</button>
+              </div>
+            </div>
+
             <div>
-              <label for="notes">Helyszín, kívánt fogások &amp; megjegyzés</label>
-              <textarea id="notes" name="notes" rows="4" placeholder="Helyszín, várható létszám, kívánt fogások vagy egyedi kérés..."></textarea>
+              <label for="notes">Helyszín, várható létszám &amp; egyedi kérés (opcionális)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, várható létszám, külön fogások vagy egyedi megjegyzés..."></textarea>
             </div>
             <div class="actions" style="justify-content: space-between; align-items: center;">
               <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
@@ -1151,6 +1274,96 @@
       return val;
     }
 
+    const PLATTERS = [
+      {
+        id: "tapas-tal",
+        name: "Társasági Tapas Tál (~8–10 fő)",
+        sub: "Bocadillo de Calamares, Croquetas de Jamón, Patatas Bravas"
+      },
+      {
+        id: "parrilla-tal",
+        name: "Parrilla Grill Tál (~8–10 fő)",
+        sub: "Pinchos Morunos, Pincho de Pollo, Chorizo a la Parrilla"
+      },
+      {
+        id: "vegi-tal",
+        name: "Vegetáriánus Válogatás (~6–8 fő)",
+        sub: "Tortilla Española, Patatas Bravas, Pan con Tomate"
+      },
+      {
+        id: "vip-tal",
+        name: "Ibérico VIP Hústál (~10–12 fő)",
+        sub: "Costillas BBQ Ibérico, Pinchos Morunos, Gambas al Ajillo"
+      },
+      {
+        id: "desszert-tal",
+        name: "Churros & Édes Tál (~8–10 fő)",
+        sub: "Friss Churros con Chocolate válogatás"
+      },
+      {
+        id: "ital-pakk",
+        name: "Spanyol Frissítő Pakk (10 adag)",
+        sub: "Sangría Sin Alcohol, Horchata de Chufa, Agua Fresca"
+      }
+    ];
+
+    const platterCounts = {};
+    const platterListEl = document.getElementById("platterList");
+    const platterSummaryText = document.getElementById("platterSummaryText");
+    const clearPlattersBtn = document.getElementById("clearPlattersBtn");
+
+    function getSelectedPlatters() {
+      return PLATTERS
+        .filter(p => (platterCounts[p.id] || 0) > 0)
+        .map(p => ({ ...p, qty: platterCounts[p.id] }));
+    }
+
+    function renderPlatters() {
+      platterListEl.innerHTML = "";
+      PLATTERS.forEach(p => {
+        const qty = platterCounts[p.id] || 0;
+        const row = document.createElement("div");
+        row.className = `platter-item${qty > 0 ? " active" : ""}`;
+        row.innerHTML = `
+          <div class="platter-info">
+            <div class="platter-name">${p.name}</div>
+            <div class="platter-sub">${p.sub}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" type="button" data-act="dec" aria-label="Kevesebb">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" type="button" data-act="inc" aria-label="Több">+</button>
+          </div>
+        `;
+        row.querySelector('[data-act="dec"]').addEventListener("click", () => {
+          if ((platterCounts[p.id] || 0) > 0) {
+            platterCounts[p.id]--;
+            renderPlatters();
+          }
+        });
+        row.querySelector('[data-act="inc"]').addEventListener("click", () => {
+          platterCounts[p.id] = (platterCounts[p.id] || 0) + 1;
+          renderPlatters();
+        });
+        platterListEl.appendChild(row);
+      });
+
+      const selected = getSelectedPlatters();
+      if (!selected.length) {
+        platterSummaryText.textContent = "Nincs előrendelt tál (helyszíni egyeztetés).";
+        clearPlattersBtn.style.display = "none";
+      } else {
+        platterSummaryText.textContent = "Kiválasztva: " + selected.map(s => `${s.qty}× ${s.name}`).join(", ");
+        clearPlattersBtn.style.display = "inline-flex";
+      }
+    }
+    renderPlatters();
+
+    clearPlattersBtn.addEventListener("click", () => {
+      Object.keys(platterCounts).forEach(k => delete platterCounts[k]);
+      renderPlatters();
+    });
+
     function buildBookingPayload() {
       const title = document.getElementById("eventTitle").value.trim() || "-";
       const type = document.getElementById("bookingType").value;
@@ -1161,6 +1374,10 @@
       const date = eventDateInput.value || "-";
       const slot = eventSlotInput.value;
       const pkg = pkgSelect.value;
+      const selectedPlatters = getSelectedPlatters();
+      const plattersText = selectedPlatters.length
+        ? selectedPlatters.map(s => `${s.qty}× ${s.name}`).join(", ")
+        : "Nincs előrendelt tál (helyszíni egyeztetés)";
       const notes = document.getElementById("notes").value.trim() || "-";
       const availabilityRule = "Hétköznap 20:00–22:00, hétvégén rugalmas";
 
@@ -1173,11 +1390,12 @@
         `Időpont: ${date} | ${slot}`,
         `Elérhetőségi szabály: ${availabilityRule}`,
         `Csomag: ${pkg}`,
+        `Előrendelt FIX tálak: ${plattersText}`,
         `Részletek: ${notes}`,
         "Székhely: Los Santos, Temple Sunrise blvd. 28235"
       ].join("\n");
 
-      return { title, type, icName, contact, isOoc, date, slot, pkg, notes, availabilityRule, summary };
+      return { title, type, icName, contact, isOoc, date, slot, pkg, plattersText, notes, availabilityRule, summary };
     }
 
     const statusEl = document.getElementById("copyStatus");
@@ -1211,6 +1429,7 @@
             idopont: `${data.date} | ${data.slot}`,
             elerhetosegi_szabaly: data.availabilityRule,
             csomag: data.pkg,
+            fix_talak: data.plattersText,
             reszletek: data.notes,
             osszegzes: data.summary
           })
@@ -1220,6 +1439,8 @@
         receiptBox.textContent = `Elkészült foglalási összefoglaló:\n${data.summary}`;
         receiptBox.classList.add("show");
         e.target.reset();
+        Object.keys(platterCounts).forEach(k => delete platterCounts[k]);
+        renderPlatters();
         syncSelectedPkgCard();
         eventDateInput.min = todayStr;
         slotHint.textContent = "";
