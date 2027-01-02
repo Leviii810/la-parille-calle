@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+
     :root {
       --bg-dark: #180e08;
       --bg-card: #2c190f;
@@ -788,6 +789,35 @@
       color: var(--muted);
       font-size: 0.84rem;
     }
+  
+    .booking-panel {
+      margin-top: 34px;
+      padding: 34px clamp(18px, 4vw, 40px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 25, 15, 0.94), rgba(25, 14, 9, 0.97));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .booking-panel-head {
+      margin-bottom: 14px;
+    }
+    .booking-panel-head h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      color: var(--cream);
+      margin-top: 8px;
+    }
+    .pkg-card.selected {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 1px var(--gold-bright), 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+    .pkg-pick-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -795,12 +825,12 @@
 
   <nav class="topbar">
     <div class="wrap nav-inner">
-      <a class="brand-mini" href="#top">LA PARILLE CALLE <span style="font-weight: 500; font-size: 0.74rem; color: var(--gold); letter-spacing: 0.2em; margin-left: 6px;">• TAPAS Y PARRILLA</span></a>
+      <a class="brand-mini" href="index.html">LA PARILLE CALLE <span style="font-weight: 500; font-size: 0.74rem; color: var(--gold); letter-spacing: 0.2em; margin-left: 6px;">• TAPAS Y PARRILLA</span></a>
       <div class="nav-links">
-        <a href="#etlap">Étlap</a>
-        <a href="#csomagok">Kitelepülés</a>
+        <a class="active" href="index.html">Étlap</a>
+        <a href="kitelepules.html">Kitelepülés</a>
         <a href="#kapcsolat">Kapcsolat</a>
-        <button class="nav-cta" id="openBookingNav" type="button">Időpontfoglalás</button>
+        <a class="nav-cta" href="kitelepules.html#foglalas">Időpontfoglalás</a>
       </div>
     </div>
   </nav>
@@ -829,7 +859,7 @@
           <div class="sec-head">
             <div class="ornament">Carta del Día</div>
             <h2>Tapas &amp; Meleg Falatok</h2>
-            <p class="sec-sub">Kattints bármelyik fogásra a fotóért, az összetevőkért és a rendeléshez adáshoz</p>
+            <p class="sec-sub">Kattints bármelyik fogásra a fotóért, az összetevőkért és az allergénekért — rendelés a pultnál IC</p>
           </div>
 
           <div class="menu-toolbar">
@@ -843,51 +873,6 @@
           </div>
 
           <div class="grid" id="menuGrid"></div>
-
-          <div class="order-bar" id="orderBar">
-            <div>
-              <strong>Kiválasztott tételek:</strong> <span id="orderCount">0 db</span> • <strong>Becsült összeg:</strong> <span id="orderTotal">$0</span>
-              <div class="order-chips" id="orderChipsMenu"></div>
-            </div>
-            <div class="actions" style="justify-content: flex-end;">
-              <button class="btn sm" id="copyOrderMenuBtn" type="button">Lista másolása</button>
-              <button class="btn sm" id="openBookingFromOrder" type="button">Tovább a foglaláshoz</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="csomagok" class="reveal">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="ornament">Eventos &amp; B2B</div>
-          <h2>Céges Kitelepülés</h2>
-          <p class="sec-sub">Kiemelt kiszolgálás rendezvényekre, cégeknek és meghívásos estékre</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <div class="card-top"><h3>Gyors Pult</h3><span class="tag">1–2 óra</span></div>
-            <p>Kompakt grill- és tapas-kínálat kisebb találkozókra, gyors kiszolgálással.</p>
-            <div class="card-meta">Ajánlott: ~8–15 fő • Nyársak &amp; szendvicsek</div>
-          </div>
-          <div class="card">
-            <div class="card-top"><h3>Társasági Tálak</h3><span class="tag">Csoportos</span></div>
-            <p>Előre bekészített Bocadillo, Croquetas és Pinchos válogatások.</p>
-            <div class="card-meta">Ajánlott: ~15–30 fő • Előrendelhető tálak</div>
-          </div>
-          <div class="card">
-            <div class="card-top"><h3>Egyedi Esemény</h3><span class="tag">VIP / Céges</span></div>
-            <p>Személyre szabott menüsor, kiemelt időablak és egyedi megállapodás.</p>
-            <div class="card-meta">Ajánlott: 30+ fő • Teljes kitelepülés</div>
-          </div>
-        </div>
-        <div class="catering-banner">
-          <div>
-            <h3>Időpontfoglalás &amp; előrendelés</h3>
-            <p class="sec-sub">Válassz dátumot, idősávot és csomagot — e-mailre megy a jelzés.</p>
-          </div>
-          <button class="btn" id="openBookingBanner" type="button">Időpontfoglalás</button>
         </div>
       </div>
     </section>
@@ -954,96 +939,11 @@
       </div>
 
       <p id="dishNote" class="dish-note-line"></p>
-
-      <div class="actions" style="justify-content: flex-start; margin-top: 18px;">
-        <button class="btn sm" id="attachDishBtn" type="button">Foglaláshoz csatolom</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-top">
-        <div>
-          <span class="tag">Időpontfoglalás</span>
-          <h3 style="margin-top: 8px; font-family: 'Cinzel', serif; font-size: 1.35rem;">Kitelepülés &amp; Foglalás</h3>
-        </div>
-        <button class="close-btn" id="closeBooking" type="button">✕</button>
-      </div>
-      <p style="color: var(--muted); font-size: 0.9rem;">Az űrlap e-mailre továbbítja a foglalást. A megadott elérhetőségen kapsz választ.</p>
-      <div class="warn-box" role="note">
-        <strong>Figyelem — Elérhetőség:</strong> Hétköznap csak <strong>20:00 és 22:00 között</strong> tudom vállalni a kitelepülést, hétvégén pedig a megadott időpontok közül bármelyiket.
-      </div>
-      <form class="form-grid" id="bookingForm">
-        <div>
-          <label>Hozzáadott tételek a rendeléshez</label>
-          <div class="order-chips" id="orderChipsModal"></div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label for="eventTitle">Esemény megnevezése</label>
-            <input id="eventTitle" name="eventTitle" type="text" placeholder="Pl. Esti céges találkozó" required />
-          </div>
-          <div>
-            <label for="bookingType">Típus</label>
-            <select id="bookingType" name="bookingType">
-              <option value="Céges kitelepülés">Céges kitelepülés</option>
-              <option value="Privát rendezvény">Privát rendezvény</option>
-              <option value="Előrendelés">Előrendelés</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label for="icName">IC név</label>
-            <input id="icName" name="icName" type="text" placeholder="Pl. Teszt Elek" required />
-          </div>
-          <div>
-            <label for="contactValue">Telefonszám vagy ((DC név))</label>
-            <input id="contactValue" name="contactValue" type="text" placeholder="Pl. +38-77-... vagy ((pelda_dc))" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label for="eventDate">Dátum</label>
-            <input id="eventDate" name="eventDate" type="date" required />
-          </div>
-          <div>
-            <label for="eventSlot">Idősáv</label>
-            <select id="eventSlot" name="eventSlot">
-              <option value="12:00–15:00 (Ebéd)">12:00–15:00 (Ebéd)</option>
-              <option value="15:00–19:00 (Délután)">15:00–19:00 (Délután)</option>
-              <option value="20:00–22:00 (Késő este)">20:00–22:00 (Késő este)</option>
-            </select>
-          </div>
-        </div>
-        <div class="slot-hint" id="slotHint"></div>
-        <div>
-          <label for="pkgSelect">Csomag</label>
-          <select id="pkgSelect" name="pkgSelect">
-            <option value="Gyors Pult (1–2 óra)">Gyors Pult (1–2 óra)</option>
-            <option value="Társasági Tálak (Csoportos)">Társasági Tálak (Csoportos)</option>
-            <option value="Egyedi Esemény (VIP / Céges)">Egyedi Esemény (VIP / Céges)</option>
-          </select>
-        </div>
-        <div>
-          <label for="notes">Helyszín &amp; megjegyzés</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Helyszín, létszám, egyedi kérés..."></textarea>
-        </div>
-        <div class="actions" style="justify-content: space-between; align-items: center;">
-          <button class="btn" id="submitBooking" type="submit">Foglalás küldése</button>
-          <span id="copyStatus" style="color: var(--gold-bright); font-size: 0.88rem;"></span>
-        </div>
-        <div class="receipt-box" id="receiptBox"></div>
-      </form>
     </div>
   </div>
 
   <script>
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwlbzrqr";
-    // Kézi felülbírálás: "auto" | "open" | "catering" | "closed"
     const LIVE_STATUS_OVERRIDE = "auto";
-    const ORDER_STORAGE_KEY = "lpc_order_v1";
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1066,6 +966,7 @@
     function updateLiveStatus() {
       const dot = document.getElementById("liveDot");
       const text = document.getElementById("liveStatusText");
+      if (!dot || !text) return;
       const now = new Date();
       const day = now.getDay();
       const hour = now.getHours();
@@ -1095,6 +996,45 @@
       text.textContent = label;
     }
     updateLiveStatus();
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
+      copyTextSafe("+38-77-635-5411", "IC telefonszám másolva.");
+    });
+
+    document.getElementById("copyAddressBtn").addEventListener("click", () => {
+      copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
+    });
+
+    const bar = document.getElementById("progressBar");
+    const toTopBtn = document.getElementById("toTopBtn");
+    function updateScrollChrome() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+      toTopBtn.classList.toggle("show", window.scrollY > 420);
+    }
+    toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", updateScrollChrome, { passive: true });
+    updateScrollChrome();
+
+    const revealEls = [...document.querySelectorAll(".reveal")];
+    const checkReveals = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("in");
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: 0.01 });
+      revealEls.forEach(el => obs.observe(el));
+    }
+    window.addEventListener("scroll", checkReveals, { passive: true });
+    window.addEventListener("resize", checkReveals, { passive: true });
+    checkReveals();
+    setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 600);
 
     const MENU = [
       {
@@ -1293,84 +1233,12 @@
 
     const menuGrid = document.getElementById("menuGrid");
     const dishModal = document.getElementById("dishModal");
-    let activeDish = null;
     let currentFilter = "all";
     let searchQuery = "";
-
-    function loadOrder() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || "[]");
-        return Array.isArray(raw) ? raw.filter(x => typeof x === "string") : [];
-      } catch {
-        return [];
-      }
-    }
-    const selectedOrder = loadOrder();
-
-    function saveOrder() {
-      try { localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(selectedOrder)); } catch {}
-    }
-
-    const PRICE_MAP = new Map(MENU.map(m => [m.name, m.price]));
-
-    function getOrderTotal() {
-      return selectedOrder.reduce((sum, name) => sum + (PRICE_MAP.get(name) || 0), 0);
-    }
-
-    function getOrderSummaryText() {
-      if (!selectedOrder.length) return "-";
-      const counts = new Map();
-      selectedOrder.forEach(item => counts.set(item, (counts.get(item) || 0) + 1));
-      const list = [...counts.entries()].map(([name, qty]) => {
-        const unit = PRICE_MAP.get(name) || 0;
-        return qty > 1 ? `${name} ×${qty} ($${unit * qty})` : `${name} ($${unit})`;
-      }).join(", ");
-      return `${list} | Összesen: $${getOrderTotal()}`;
-    }
-
-    function renderOrderChips() {
-      const countEl = document.getElementById("orderCount");
-      const totalEl = document.getElementById("orderTotal");
-      const menuChips = document.getElementById("orderChipsMenu");
-      const modalChips = document.getElementById("orderChipsModal");
-      countEl.textContent = `${selectedOrder.length} db`;
-      if (totalEl) totalEl.textContent = `$${getOrderTotal()}`;
-
-      const counts = new Map();
-      selectedOrder.forEach(item => counts.set(item, (counts.get(item) || 0) + 1));
-
-      const buildHtml = (target) => {
-        target.innerHTML = "";
-        if (!counts.size) {
-          target.innerHTML = `<span style="color: var(--muted); font-size: 0.82rem;">Még nincs hozzáadott fogás.</span>`;
-          return;
-        }
-        counts.forEach((qty, name) => {
-          const chip = document.createElement("span");
-          chip.className = "chip";
-          chip.textContent = qty > 1 ? `${name} ×${qty}` : name;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = "×";
-          btn.title = "Egy darab eltávolítása";
-          btn.addEventListener("click", () => {
-            const idx = selectedOrder.indexOf(name);
-            if (idx !== -1) selectedOrder.splice(idx, 1);
-            saveOrder();
-            renderOrderChips();
-          });
-          chip.appendChild(btn);
-          target.appendChild(chip);
-        });
-      };
-
-      buildHtml(menuChips);
-      buildHtml(modalChips);
-    }
-    renderOrderChips();
+    let lastFocused = null;
 
     function openDishModal(item) {
-      activeDish = item;
+      lastFocused = document.activeElement;
       document.getElementById("dishTag").textContent = item.tag;
       document.getElementById("dishPrice").textContent = `$${item.price}`;
       document.getElementById("dishTitle").textContent = item.name;
@@ -1390,6 +1258,20 @@
 
       dishModal.classList.add("open");
     }
+
+    function closeDishModal() {
+      dishModal.classList.remove("open");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+        lastFocused = null;
+      }
+    }
+
+    document.getElementById("closeDish").addEventListener("click", closeDishModal);
+    dishModal.addEventListener("click", e => { if (e.target === dishModal) closeDishModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDishModal();
+    });
 
     function renderMenu() {
       const q = searchQuery.trim().toLowerCase();
@@ -1426,18 +1308,9 @@
           </div>
           <div class="card-actions">
             <span class="card-foot">Részletek &amp; összetevők →</span>
-            <button class="btn sm quick-add-btn" type="button">+ Foglaláshoz</button>
           </div>
         `;
         card.addEventListener("click", () => openDishModal(item));
-        const quickBtn = card.querySelector(".quick-add-btn");
-        quickBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectedOrder.push(item.name);
-          saveOrder();
-          renderOrderChips();
-          showToast(`${item.name} hozzáadva a rendeléshez`);
-        });
         menuGrid.appendChild(card);
       });
     }
@@ -1456,252 +1329,6 @@
       searchQuery = e.target.value;
       renderMenu();
     });
-
-    document.getElementById("copyOrderMenuBtn").addEventListener("click", () => {
-      if (!selectedOrder.length) {
-        showToast("Nincs mit másolni — adj hozzá fogást.");
-        return;
-      }
-      copyTextSafe(`La Parille Calle előrendelés: ${getOrderSummaryText()}`, "Rendelési lista másolva.");
-    });
-
-    const bookingModal = document.getElementById("bookingModal");
-    let lastFocused = null;
-
-    function openBooking() {
-      lastFocused = document.activeElement;
-      renderOrderChips();
-      bookingModal.classList.add("open");
-      document.getElementById("eventTitle").focus();
-    }
-
-    ["openBookingNav", "openBookingBanner", "openBookingFromOrder"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", openBooking);
-    });
-
-    function closeModals() {
-      dishModal.classList.remove("open");
-      bookingModal.classList.remove("open");
-      if (lastFocused && typeof lastFocused.focus === "function") {
-        lastFocused.focus();
-        lastFocused = null;
-      }
-    }
-
-    document.getElementById("closeDish").addEventListener("click", closeModals);
-    document.getElementById("closeBooking").addEventListener("click", closeModals);
-    [dishModal, bookingModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModals();
-    });
-
-    document.getElementById("attachDishBtn").addEventListener("click", () => {
-      if (!activeDish) return;
-      selectedOrder.push(activeDish.name);
-      saveOrder();
-      renderOrderChips();
-      showToast(`${activeDish.name} hozzáadva a rendeléshez`);
-    });
-
-    const eventDateInput = document.getElementById("eventDate");
-    const eventSlotInput = document.getElementById("eventSlot");
-    const slotHint = document.getElementById("slotHint");
-
-    const todayStr = new Date().toISOString().split("T")[0];
-    eventDateInput.min = todayStr;
-
-    function updateSlotHint() {
-      const dateVal = eventDateInput.value;
-      const slotVal = eventSlotInput.value;
-      if (!dateVal) {
-        slotHint.textContent = "";
-        return;
-      }
-      const d = new Date(`${dateVal}T12:00:00`);
-      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
-      if (!isWeekend && !slotVal.startsWith("20:00–22:00")) {
-        slotHint.textContent = "Figyelem: ez hétköznapra esik — a 20:00–22:00 sáv a biztos (külön egyeztetéssel még elküldhető).";
-      } else if (isWeekend) {
-        slotHint.textContent = "Hétvégi dátum: a megadott sávok rugalmasan egyeztethetők.";
-      } else {
-        slotHint.textContent = "Hétköznapi esti sáv (20:00–22:00).";
-      }
-    }
-    eventDateInput.addEventListener("change", updateSlotHint);
-    eventSlotInput.addEventListener("change", updateSlotHint);
-
-    document.getElementById("copyPhoneBtn").addEventListener("click", () => {
-      copyTextSafe("+38-77-635-5411", "IC telefonszám másolva.");
-    });
-
-    document.getElementById("copyAddressBtn").addEventListener("click", () => {
-      copyTextSafe("Los Santos, Temple Sunrise blvd. 28235", "Székhely címe másolva.");
-    });
-
-    function normalizeContact(raw) {
-      const val = (raw || "").trim();
-      if (!val) return "-";
-      if (val.startsWith("((") && val.endsWith("))")) return val;
-      if (val.includes("#") || /[a-zA-Z_]/.test(val.replace(/\+?\d[\d\s-]{4,}/g, ""))) {
-        const cleaned = val.replace(/^\(+|\)+$/g, "").trim();
-        return `((${cleaned}))`;
-      }
-      return val;
-    }
-
-    function buildBookingPayload() {
-      const title = document.getElementById("eventTitle").value.trim() || "-";
-      const type = document.getElementById("bookingType").value;
-      const icName = document.getElementById("icName").value.trim() || "-";
-      const rawContact = document.getElementById("contactValue").value.trim();
-      const contact = normalizeContact(rawContact);
-      const isOoc = contact.startsWith("((");
-      const date = eventDateInput.value || "-";
-      const slot = eventSlotInput.value;
-      const pkg = document.getElementById("pkgSelect").value;
-      const notes = document.getElementById("notes").value.trim() || "-";
-      const availabilityRule = "Hétköznap 20:00–22:00, hétvégén rugalmas";
-      const itemsText = getOrderSummaryText();
-
-      const summary = [
-        "La Parille Calle — Időpontfoglalás",
-        `Esemény: ${title}`,
-        `Típus: ${type}`,
-        `IC név: ${icName}`,
-        `Elérhetőség (${isOoc ? "OOC" : "IC"}): ${contact}`,
-        `Időpont: ${date} | ${slot}`,
-        `Elérhetőségi szabály: ${availabilityRule}`,
-        `Csomag: ${pkg}`,
-        `Hozzáadott tételek: ${itemsText}`,
-        `Részletek: ${notes}`,
-        "Székhely: Los Santos, Temple Sunrise blvd. 28235"
-      ].join("\n");
-
-      return { title, type, icName, contact, isOoc, date, slot, pkg, notes, availabilityRule, itemsText, summary };
-    }
-
-    const statusEl = document.getElementById("copyStatus");
-    const receiptBox = document.getElementById("receiptBox");
-
-    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = buildBookingPayload();
-      const submitBtn = document.getElementById("submitBooking");
-
-      if (!FORMSPREE_ENDPOINT) {
-        await copyTextSafe(data.summary, "Vágólapra másolva.");
-        statusEl.textContent = "Nincs beállítva e-mail végpont — vágólapra másolva.";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      statusEl.textContent = "Küldés folyamatban...";
-
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: `La Parille Calle foglalás: ${data.title}`,
-            esemeny: data.title,
-            tipus: data.type,
-            ic_nev: data.icName,
-            elerhetoseg_tipus: data.isOoc ? "OOC ((Discord))" : "IC Telefonszám",
-            elerhetoseg: data.contact,
-            idopont: `${data.date} | ${data.slot}`,
-            elerhetosegi_szabaly: data.availabilityRule,
-            csomag: data.pkg,
-            hozzaadott_tetelek: data.itemsText,
-            reszletek: data.notes,
-            osszegzes: data.summary
-          })
-        });
-        if (!res.ok) throw new Error("HTTP error");
-        statusEl.textContent = "Elküldve e-mailre!";
-        receiptBox.textContent = `Elkészült foglalási összefoglaló:\n${data.summary}`;
-        receiptBox.classList.add("show");
-        selectedOrder.length = 0;
-        saveOrder();
-        renderOrderChips();
-        e.target.reset();
-        eventDateInput.min = todayStr;
-        slotHint.textContent = "";
-      } catch {
-        await copyTextSafe(data.summary, "Küldési hiba — vágólapra másolva.");
-        statusEl.textContent = "Küldési hiba — vágólapra másolva.";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    const bar = document.getElementById("progressBar");
-    const toTopBtn = document.getElementById("toTopBtn");
-    const sections = [...document.querySelectorAll("main section[id], footer[id]")];
-    const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
-    let manualNavTarget = null;
-    let manualNavTimer = null;
-
-    function setActiveNav(id) {
-      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
-    }
-
-    navLinks.forEach(a => {
-      a.addEventListener("click", () => {
-        const targetId = a.getAttribute("href").slice(1);
-        manualNavTarget = targetId;
-        setActiveNav(targetId);
-        clearTimeout(manualNavTimer);
-        manualNavTimer = setTimeout(() => { manualNavTarget = null; }, 950);
-      });
-    });
-
-    function updateNavState() {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
-      toTopBtn.classList.toggle("show", window.scrollY > 420);
-
-      if (manualNavTarget) {
-        setActiveNav(manualNavTarget);
-        return;
-      }
-
-      let current = sections.length ? sections[0].id : "";
-      const atVeryBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
-      if (atVeryBottom && sections.length) {
-        current = sections[sections.length - 1].id;
-      } else {
-        const trigger = window.scrollY + 160;
-        sections.forEach(s => {
-          if (trigger >= s.offsetTop) current = s.id;
-        });
-      }
-      setActiveNav(current);
-    }
-
-    toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    window.addEventListener("scroll", updateNavState, { passive: true });
-    updateNavState();
-
-    const revealEls = [...document.querySelectorAll(".reveal")];
-    const checkReveals = () => {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      revealEls.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add("in");
-      });
-    };
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
-      }, { threshold: 0.01 });
-      revealEls.forEach(el => obs.observe(el));
-    }
-    window.addEventListener("scroll", checkReveals, { passive: true });
-    window.addEventListener("resize", checkReveals, { passive: true });
-    checkReveals();
-    setTimeout(() => revealEls.forEach(el => el.classList.add("in")), 600);
   </script>
 </body>
 </html>
